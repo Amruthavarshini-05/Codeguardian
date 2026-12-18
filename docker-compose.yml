@@ -1,0 +1,215 @@
+# Local multi-service run: every agent and MCP server in its own container, talking only through
+# A2A and MCP, plus the monitoring stack (Prometheus + Grafana + node-exporter) - all containers.
+#   cp .env.example .env   # fill in values (or leave Azure ones empty for offline mode)
+#   docker compose up --build -d
+#   Dashboard   http://localhost:${ORCHESTRATOR_PORT:-8080}
+#   Grafana     http://localhost:${GRAFANA_PORT:-3000}   (admin / GRAFANA_ADMIN_PASSWORD)
+#   Prometheus  http://localhost:${PROMETHEUS_PORT:-9090}/targets
+#   Alertmanager http://localhost:${ALERTMANAGER_PORT:-9093}  (alerts -> Slack, set SLACK_WEBHOOK_URL)
+#   Kibana      http://localhost:${KIBANA_PORT:-5601}   (logs: Discover -> "CodeGuardian logs")
+#   curl -X POST localhost:8080/scans -H "X-API-Key: $ORCHESTRATOR_API_KEY" -H "Content-Type: application/json" \
+#        -d '{"repo": "/samples/seeded_repo", "mode": "full"}'
+x-common: &common
+  env_file: .env
+  restart: unless-stopped
+  networks: [internal]
+  labels:
+    codeguardian.logs: "true"   # Filebeat ships only containers with this label to Elasticsearch
+x-endpoints: &endpoints
+  REPO_MCP_URL: http://repo-mcp:8000/mcp
+  ANALYSIS_MCP_URL: http://analysis-mcp:8000/mcp
+  GITHUB_MCP_URL: http://github-mcp:8000/mcp
+  SCANNER_A2A_URL: http://scanner-agent:8000
+  VALIDATOR_A2A_URL: http://validator-agent:8000
+  REPORT_A2A_URL: http://report-agent:8000
+  REPORT_VALIDATOR_A2A_URL: http://report-validator-agent:8000
+  PRGATE_A2A_URL: http://pr-gate-agent:8000
+
+services:
+  repo-mcp:
+    <<: *common
+    build: {context: ., dockerfile: mcp_servers/repo_mcp/Dockerfile}
+    volumes: [work:/work, ./evaluation/seeded_repo:/samples/seeded_repo:ro, ./evaluation/pr_cases/base_repo:/samples/base_repo:ro]
+  analysis-mcp:
+    <<: *common
+    build: {context: ., dockerfile: mcp_servers/analysis_mcp/Dockerfile}
+    volumes: [work:/work]
+  github-mcp:
+    <<: *common
+    build: {context: ., dockerfile: mcp_servers/github_mcp/Dockerfile}
+    volumes: [data:/data]
+  scanner-agent:
+    <<: *common
+    build: {context: ., dockerfile: services/scanner_agent/Dockerfile}
+    environment: *endpoints
+  validator-agent:
+    <<: *common
+    build: {context: ., dockerfile: services/validator_agent/Dockerfile}
+    environment: *endpoints
+    volumes: [data:/data]
+  report-agent:
+    <<: *common
+    build: {context: ., dockerfile: services/report_agent/Dockerfile}
+    environment: *endpoints
+    volumes: [data:/data]
+  report-validator-agent:
+    <<: *common
+    build: {context: ., dockerfile: services/report_validator_agent/Dockerfile}
+    environment: *endpoints
+  pr-gate-agent:
+    <<: *common
+    build: {context: ., dockerfile: services/pr_gate_agent/Dockerfile}
+    environment: *endpoints
+  orchestrator:
+    <<: *common
+    build: {context: ., dockerfile: services/orchestrator/Dockerfile}
+    environment: *endpoints
+    volumes: [data:/data]
+    ports: ["${ORCHESTRATOR_PORT:-8080}:8000"]
+    networks: [internal, public]
+    depends_on: [repo-mcp, analysis-mcp, github-mcp, scanner-agent, validator-agent, report-agent,
+                 report-validator-agent, pr-gate-agent]
+
+  # ------------------------------------------------------------------ monitoring
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=7d
+      - --web.enable-lifecycle
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/prometheus/alert_rules.yml:/etc/prometheus/alert_rules.yml:ro
+      - prometheus-data:/prometheus
+    ports: ["${PROMETHEUS_PORT:-9090}:9090"]
+    networks: [internal, public]
+    depends_on: [orchestrator, alertmanager]
+
+  alertmanager:             # routes Prometheus alerts to Slack
+    image: prom/alertmanager:v0.27.0
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/alertmanager/alertmanager.yml
+      - --storage.path=/alertmanager
+    volumes:
+      - ./monitoring/alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      - alertmanager-data:/alertmanager
+    configs:
+      - source: slack_webhook_url
+        target: /etc/alertmanager/slack_webhook_url
+    ports: ["${ALERTMANAGER_PORT:-9093}:9093"]
+    networks: [internal, public]
+
+  node-exporter:            # host / Docker VM metrics for community dashboard 1860
+    image: prom/node-exporter:v1.8.2
+    restart: unless-stopped
+    command: [--path.procfs=/host/proc, --path.sysfs=/host/sys,
+              "--collector.filesystem.mount-points-exclude=^/(sys|proc|dev|host|etc)($$|/)"]
+    volumes:
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+    networks: [internal]
+
+  grafana-dashboards:       # one-shot: downloads community dashboards from grafana.com
+    image: python:3.12-alpine
+    command: [python, /fetch/fetch_dashboards.py]
+    environment:
+      DASHBOARD_IDS: ${GRAFANA_DASHBOARD_IDS:-16110,1860}
+      OUT_DIR: /dashboards
+    volumes:
+      - ./monitoring/dashboard-fetcher:/fetch:ro
+      - grafana-community:/dashboards
+    networks: [internal]
+    restart: "no"
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/codeguardian/codeguardian.json
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards/codeguardian:/var/lib/grafana/dashboards/codeguardian:ro
+      - grafana-community:/var/lib/grafana/dashboards/community:ro
+      - grafana-data:/var/lib/grafana
+    ports: ["${GRAFANA_PORT:-3000}:3000"]
+    networks: [internal, public]
+    depends_on:
+      prometheus: {condition: service_started}
+      grafana-dashboards: {condition: service_completed_successfully}
+
+  # ------------------------------------------------------------------ logs: ELK (Elasticsearch + Filebeat + Kibana)
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.17.0
+    restart: unless-stopped
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"          # local dev only - no passwords/TLS
+      cluster.routing.allocation.disk.threshold_enabled: "false"
+      ES_JAVA_OPTS: -Xms${ES_HEAP:-512m} -Xmx${ES_HEAP:-512m}
+    volumes: [es-data:/usr/share/elasticsearch/data]
+    networks: [internal]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:9200/_cluster/health || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+      start_period: 30s
+
+  filebeat:
+    image: docker.elastic.co/beats/filebeat:8.17.0
+    restart: unless-stopped
+    user: root                                  # needed to read Docker's container log files
+    command: [filebeat, -e, --strict.perms=false]
+    volumes:
+      - ./monitoring/elk/filebeat.yml:/usr/share/filebeat/filebeat.yml:ro
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - filebeat-data:/usr/share/filebeat/data
+    networks: [internal]
+    depends_on:
+      elasticsearch: {condition: service_healthy}
+
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.17.0
+    restart: unless-stopped
+    environment:
+      ELASTICSEARCH_HOSTS: http://elasticsearch:9200
+      TELEMETRY_OPTIN: "false"
+    ports: ["${KIBANA_PORT:-5601}:5601"]
+    networks: [internal, public]
+    depends_on:
+      elasticsearch: {condition: service_healthy}
+
+  kibana-setup:             # one-shot: creates the "CodeGuardian logs" data view + saved search
+    image: python:3.12-alpine
+    command: [python, /setup/kibana_setup.py]
+    environment:
+      KIBANA_URL: http://kibana:5601
+    volumes: [./monitoring/elk:/setup:ro]
+    networks: [internal]
+    depends_on: [kibana]
+    restart: "no"
+
+volumes:
+  work: {}   # shared clone workspace (Azure Files share in Container Apps)
+  data: {}   # local memory, reports, checkpoints when Azure services are not configured
+  prometheus-data: {}
+  grafana-data: {}
+  grafana-community: {}   # dashboards downloaded from grafana.com
+  alertmanager-data: {}
+  es-data: {}
+  filebeat-data: {}
+
+networks:
+  internal: {}   # agents need egress to Azure OpenAI/AI Search; only the orchestrator publishes a port
+  public: {}
+
+configs:
+  slack_webhook_url:        # Slack incoming webhook from .env, written to a file for Alertmanager
+    content: ${SLACK_WEBHOOK_URL:-http://127.0.0.1:9/slack-webhook-not-configured}

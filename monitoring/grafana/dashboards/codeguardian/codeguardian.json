@@ -1,0 +1,793 @@
+{
+ "uid": "codeguardian-overview",
+ "title": "CodeGuardian AI - Pipeline Overview",
+ "tags": [
+  "codeguardian"
+ ],
+ "timezone": "browser",
+ "schemaVersion": 39,
+ "version": 1,
+ "refresh": "10s",
+ "time": {
+  "from": "now-1h",
+  "to": "now"
+ },
+ "panels": [
+  {
+   "id": 1,
+   "type": "row",
+   "title": "Pipeline overview",
+   "collapsed": false,
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 1
+   },
+   "panels": []
+  },
+  {
+   "id": 2,
+   "type": "stat",
+   "title": "Services up",
+   "description": "How many of the 9 CodeGuardian containers Prometheus can scrape",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "Prometheus"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 1,
+    "w": 4,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "Prometheus"
+     },
+     "refId": "A",
+     "expr": "sum(up{job=\"codeguardian\"})",
+     "legendFormat": "up",
+     "instant": true
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {},
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ]
+    },
+    "colorMode": "value",
+    "graphMode": "none"
+   }
+  },
+  {
+   "id": 3,
+   "type": "stat",
+   "title": "Scans finished",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "Prometheus"
+   },
+   "gridPos": {
+    "x": 4,
+    "y": 1,
+    "w": 4,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "Prometheus"
+     },
+     "refId": "A",
+     "expr": "sum(round(increase(codeguardian_scans_total[$__range])))",
+     "legendFormat": "scans",
+     "instant": true
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {},
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ]
+    },
+    "colorMode": "value",
+    "graphMode": "none"
+   }
+  },
+  {
+   "id": 4,
+   "type": "stat",
+   "title": "Failed scans",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "Prometheus"
+   },
+   "gridPos": {
+    "x": 8,
+    "y": 1,
+    "w": 4,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "Prometheus"
+     },
+     "refId": "A",
+     "expr": "sum(round(increase(codeguardian_scans_total{status=\"failed\"}[$__range])))",
+     "legendFormat": "failed",
+     "instant": true
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       },
+       {
+        "color": "red",
+        "value": 1
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ]
+    },
+    "colorMode": "value",
+    "graphMode": "none"
+   }
+  },
+  {
+   "id": 5,
+   "type": "stat",
+   "title": "PRs blocked",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "Prometheus"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 1,
+    "w": 4,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "Prometheus"
+     },
+     "refId": "A",
+     "expr": "sum(round(increase(codeguardian_gate_decisions_total{decision=\"BLOCK\"}[$__range])))",
+     "legendFormat": "blocked",
+     "instant": true
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "red"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ]
+    },
+    "colorMode": "value",
+    "graphMode": "none"
+   }
+  },
+  {
+   "id": 6,
+   "type": "stat",
+   "title": "PRs approved",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "Prometheus"
+   },
+   "gridPos": {
+    "x": 16,
+    "y": 1,
+    "w": 4,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "Prometheus"
+     },
+     "refId": "A",
+     "expr": "sum(round(increase(codeguardian_gate_decisions_total{decision=\"APPROVE\"}[$__range])))",
+     "legendFormat": "approved",
+     "instant": true
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "green"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ]
+    },
+    "colorMode": "value",
+    "graphMode": "none"
+   }
+  },
+  {
+   "id": 7,
+   "type": "stat",
+   "title": "Scan p95 duration",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "Prometheus"
+   },
+   "gridPos": {
+    "x": 20,
+    "y": 1,
+    "w": 4,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "Prometheus"
+     },
+     "refId": "A",
+     "expr": "histogram_quantile(0.95, sum by (le) (rate(codeguardian_scan_duration_seconds_bucket[$__range])))",
+     "legendFormat": "p95",
+     "instant": true
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s"
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ]
+    },
+    "colorMode": "value",
+    "graphMode": "none"
+   }
+  },
+  {
+   "id": 8,
+   "type": "piechart",
+   "title": "Gate decisions",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "Prometheus"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 5,
+    "w": 8,
+    "h": 8
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "Prometheus"
+     },
+     "refId": "A",
+     "expr": "sum by (decision) (round(increase(codeguardian_gate_decisions_total[$__range])))",
+     "legendFormat": "{{decision}}",
+     "instant": true
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {},
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ]
+    },
+    "pieType": "donut",
+    "legend": {
+     "displayMode": "table",
+     "placement": "right",
+     "values": [
+      "value"
+     ]
+    }
+   }
+  },
+  {
+   "id": 9,
+   "type": "bargauge",
+   "title": "Findings by stage (scanner \u2192 validator)",
+   "description": "candidate = raw scanner output, validated = kept by the Validator Agent, rejected = false positives removed",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "Prometheus"
+   },
+   "gridPos": {
+    "x": 8,
+    "y": 5,
+    "w": 8,
+    "h": 8
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "Prometheus"
+     },
+     "refId": "A",
+     "expr": "sum by (stage) (round(increase(codeguardian_findings_total[$__range])))",
+     "legendFormat": "{{stage}}",
+     "instant": true
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {},
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ]
+    },
+    "orientation": "horizontal",
+    "displayMode": "gradient"
+   }
+  },
+  {
+   "id": 10,
+   "type": "timeseries",
+   "title": "Scans per mode and status",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "Prometheus"
+   },
+   "gridPos": {
+    "x": 16,
+    "y": 5,
+    "w": 8,
+    "h": 8
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "Prometheus"
+     },
+     "refId": "A",
+     "expr": "sum by (mode, status) (increase(codeguardian_scans_total[5m]))",
+     "legendFormat": "{{mode}} / {{status}}"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {},
+    "overrides": []
+   },
+   "options": {}
+  },
+  {
+   "id": 11,
+   "type": "row",
+   "title": "Agents (A2A) and tools (MCP)",
+   "collapsed": false,
+   "gridPos": {
+    "x": 0,
+    "y": 13,
+    "w": 24,
+    "h": 1
+   },
+   "panels": []
+  },
+  {
+   "id": 12,
+   "type": "timeseries",
+   "title": "A2A calls / min by agent",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "Prometheus"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 14,
+    "w": 12,
+    "h": 8
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "Prometheus"
+     },
+     "refId": "A",
+     "expr": "sum by (agent, skill) (rate(codeguardian_a2a_calls_total[5m])) * 60",
+     "legendFormat": "{{agent}}.{{skill}}"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "options": {}
+  },
+  {
+   "id": 13,
+   "type": "timeseries",
+   "title": "A2A call p95 latency",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "Prometheus"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 14,
+    "w": 12,
+    "h": 8
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "Prometheus"
+     },
+     "refId": "A",
+     "expr": "histogram_quantile(0.95, sum by (le, agent) (rate(codeguardian_a2a_call_duration_seconds_bucket[5m])))",
+     "legendFormat": "{{agent}}"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s"
+    },
+    "overrides": []
+   },
+   "options": {}
+  },
+  {
+   "id": 14,
+   "type": "timeseries",
+   "title": "MCP tool calls / min",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "Prometheus"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 22,
+    "w": 12,
+    "h": 8
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "Prometheus"
+     },
+     "refId": "A",
+     "expr": "sum by (server, tool) (rate(codeguardian_mcp_tool_calls_total[5m])) * 60",
+     "legendFormat": "{{server}}:{{tool}}"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "options": {}
+  },
+  {
+   "id": 15,
+   "type": "timeseries",
+   "title": "MCP tool p95 latency",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "Prometheus"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 22,
+    "w": 12,
+    "h": 8
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "Prometheus"
+     },
+     "refId": "A",
+     "expr": "histogram_quantile(0.95, sum by (le, tool) (rate(codeguardian_mcp_tool_call_duration_seconds_bucket[5m])))",
+     "legendFormat": "{{tool}}"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s"
+    },
+    "overrides": []
+   },
+   "options": {}
+  },
+  {
+   "id": 16,
+   "type": "bargauge",
+   "title": "Errors (A2A + MCP)",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "Prometheus"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 30,
+    "w": 12,
+    "h": 7
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "Prometheus"
+     },
+     "refId": "A",
+     "expr": "sum by (agent) (round(increase(codeguardian_a2a_calls_total{status=\"error\"}[$__range])))",
+     "legendFormat": "a2a {{agent}}",
+     "instant": true
+    },
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "Prometheus"
+     },
+     "refId": "B",
+     "expr": "sum by (tool) (round(increase(codeguardian_mcp_tool_calls_total{status=\"error\"}[$__range])))",
+     "legendFormat": "mcp {{tool}}",
+     "instant": true
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {},
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ]
+    },
+    "orientation": "horizontal"
+   }
+  },
+  {
+   "id": 17,
+   "type": "timeseries",
+   "title": "LLM tokens / min by agent",
+   "description": "Azure OpenAI token usage - stays empty in offline mode",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "Prometheus"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 30,
+    "w": 12,
+    "h": 7
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "Prometheus"
+     },
+     "refId": "A",
+     "expr": "sum by (agent) (rate(codeguardian_llm_tokens_total[5m])) * 60",
+     "legendFormat": "{{agent}}"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {},
+    "overrides": []
+   },
+   "options": {}
+  },
+  {
+   "id": 18,
+   "type": "row",
+   "title": "HTTP (all services)",
+   "collapsed": false,
+   "gridPos": {
+    "x": 0,
+    "y": 37,
+    "w": 24,
+    "h": 1
+   },
+   "panels": []
+  },
+  {
+   "id": 19,
+   "type": "timeseries",
+   "title": "Requests / sec by service",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "Prometheus"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 38,
+    "w": 12,
+    "h": 8
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "Prometheus"
+     },
+     "refId": "A",
+     "expr": "sum by (app_name) (rate(fastapi_requests_total{path!=\"/metrics\"}[1m]))",
+     "legendFormat": "{{app_name}}"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "reqps"
+    },
+    "overrides": []
+   },
+   "options": {}
+  },
+  {
+   "id": 20,
+   "type": "timeseries",
+   "title": "HTTP p95 latency by service",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "Prometheus"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 38,
+    "w": 12,
+    "h": 8
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "Prometheus"
+     },
+     "refId": "A",
+     "expr": "histogram_quantile(0.95, sum by (le, app_name) (rate(fastapi_requests_duration_seconds_bucket{path!=\"/metrics\"}[5m])))",
+     "legendFormat": "{{app_name}}"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s"
+    },
+    "overrides": []
+   },
+   "options": {}
+  },
+  {
+   "id": 21,
+   "type": "table",
+   "title": "Service health",
+   "description": "",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "Prometheus"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 46,
+    "w": 24,
+    "h": 7
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "Prometheus"
+     },
+     "refId": "A",
+     "expr": "up{job=\"codeguardian\"}",
+     "instant": true,
+     "format": "table"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "mappings": [
+      {
+       "type": "value",
+       "options": {
+        "0": {
+         "text": "DOWN",
+         "color": "red"
+        },
+        "1": {
+         "text": "UP",
+         "color": "green"
+        }
+       }
+      }
+     ]
+    },
+    "overrides": []
+   },
+   "options": {},
+   "transformations": [
+    {
+     "id": "labelsToFields",
+     "options": {}
+    }
+   ]
+  }
+ ],
+ "templating": {
+  "list": []
+ },
+ "editable": true
+}

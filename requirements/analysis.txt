@@ -1,0 +1,5 @@
+# Static-analysis tools baked into the analysis-mcp image (gitleaks is a Go binary, see Dockerfile).
+# Semgrep pins its own mcp version, so it is installed in a separate virtualenv (requirements/semgrep.txt).
+bandit==1.9.4
+ruff==0.17.7
+pip-audit==2.10.1

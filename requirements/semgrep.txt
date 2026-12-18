@@ -1,0 +1,3 @@
+# Installed in its own virtualenv (/opt/semgrep) because semgrep 1.189.0 pins mcp==1.29.0,
+# which conflicts with the project's mcp==1.30.0. Semgrep is optional when running locally.
+semgrep==1.189.0

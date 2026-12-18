@@ -1,0 +1,2 @@
+# Local development: everything. Containers install only what each service needs.
+-r requirements/dev.txt

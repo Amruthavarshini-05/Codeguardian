@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodeGuardian AI</title>
+<style>
+  :root{--bg:#0b1220;--panel:#111a2c;--panel2:#16213a;--line:#22304d;--text:#e6edf7;--muted:#8ea0bd;
+        --accent:#3ad1c6;--accent2:#5b8cff;--crit:#ef4444;--major:#f59e0b;--minor:#eab308;--info:#60a5fa;--ok:#22c55e}
+  *{box-sizing:border-box} html,body{margin:0;height:100%}
+  body{font:14px/1.5 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(1200px 600px at 80% -10%,#15284a 0,var(--bg) 55%);color:var(--text)}
+  a{color:var(--accent)} code{font-family:ui-monospace,Consolas,monospace;font-size:12.5px}
+  .app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+  aside{background:rgba(10,17,30,.85);border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+  .brand{display:flex;gap:10px;align-items:center;padding:4px 8px 18px}
+  .logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:800;color:#06202a}
+  .brand b{display:block;font-size:15px} .brand small{color:var(--muted)}
+  nav a{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:9px;color:var(--muted);text-decoration:none;font-weight:500}
+  nav a:hover{background:var(--panel2);color:var(--text)} nav a.active{background:linear-gradient(90deg,rgba(58,209,198,.16),transparent);color:var(--text);box-shadow:inset 3px 0 0 var(--accent)}
+  .foot{margin-top:auto;color:var(--muted);font-size:12px;padding:8px}
+  main{padding:22px 28px 60px;min-width:0}
+  .top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+  .badge{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 11px;font-size:12px;color:var(--muted)}
+  .badge b{color:var(--text);font-weight:600} .badge.live{border-color:rgba(58,209,198,.5)} .badge.live b{color:var(--accent)}
+  h1{font-size:22px;margin:4px 0 16px} h2{font-size:16px;margin:0 0 12px}
+  .card{background:linear-gradient(180deg,var(--panel),#0f1828);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+  .grid{display:grid;gap:14px} .g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))} .g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .kpi .v{font-size:28px;font-weight:700} .kpi .l{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+  table{width:100%;border-collapse:collapse} th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.4px} tr.click{cursor:pointer} tr.click:hover td{background:rgba(91,140,255,.06)}
+  .pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;border:1px solid transparent}
+  .s-completed,.s-approved,.s-healthy,.s-overridden{background:rgba(34,197,94,.12);color:#86efac;border-color:rgba(34,197,94,.3)}
+  .s-blocked,.s-failed,.s-unreachable{background:rgba(239,68,68,.12);color:#fca5a5;border-color:rgba(239,68,68,.35)}
+  .s-running,.s-queued{background:rgba(58,209,198,.12);color:#7ee7df;border-color:rgba(58,209,198,.35)}
+  .s-in-process{background:rgba(142,160,189,.12);color:var(--muted)}
+  .sev{display:inline-flex;gap:6px;flex-wrap:wrap} .sev span{border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700}
+  .c{background:rgba(239,68,68,.18);color:#fca5a5}.M{background:rgba(245,158,11,.18);color:#fcd34d}.m{background:rgba(234,179,8,.15);color:#fde68a}.i{background:rgba(96,165,250,.15);color:#bfdbfe}
+  label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px;text-transform:uppercase;letter-spacing:.4px}
+  input,select,textarea{width:100%;background:#0b1424;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:10px 12px;font:inherit}
+  input:focus,select:focus,textarea:focus{outline:2px solid rgba(58,209,198,.45);border-color:transparent}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04131c;text-decoration:none}
+  .btn.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--line)} .btn:disabled{opacity:.5;cursor:default}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center} .row>*{flex:1;min-width:180px} .muted{color:var(--muted)}
+  .seg{display:flex;gap:8px} .seg label{flex:1;margin:0;text-transform:none;letter-spacing:0;font-size:14px;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;cursor:pointer;background:#0b1424}
+  .seg input{width:auto;margin-right:8px} .seg label:has(input:checked){border-color:var(--accent);background:rgba(58,209,198,.08)}
+  .steps{position:relative;margin-left:8px} .step{display:grid;grid-template-columns:34px 1fr auto;gap:14px;align-items:center;padding:12px 14px;margin:0 0 10px 0;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+  .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);font-size:14px;font-weight:700}
+  .step.done .dot{border-color:var(--ok);color:var(--ok)} .step.running{border-color:rgba(58,209,198,.6);box-shadow:0 0 0 1px rgba(58,209,198,.25),0 0 24px rgba(58,209,198,.12)}
+  .step.running .dot{border-color:var(--accent);border-top-color:transparent;animation:spin 1s linear infinite} .step.failed{border-color:rgba(239,68,68,.6)} .step.failed .dot{border-color:var(--crit);color:var(--crit)}
+  .step.waiting .dot{border-color:var(--major);color:var(--major)} .step.skipped{opacity:.45}
+  .step .t b{display:block} .step .t small{color:var(--muted)} .step .st{font-size:12px;font-weight:600;color:var(--muted)}
+  .step.done .st{color:var(--ok)} .step.running .st{color:var(--accent)} .step.failed .st{color:var(--crit)} .step.waiting .st{color:var(--major)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .err{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.35);color:#fecaca;border-radius:10px;padding:10px 12px;white-space:pre-wrap;word-break:break-word}
+  .chips span{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:1px 7px;margin:2px 4px 2px 0;font-size:12px;color:var(--muted)}
+  iframe{width:100%;height:760px;border:1px solid var(--line);border-radius:12px;background:#fff}
+  .modal{position:fixed;inset:0;background:rgba(3,8,16,.75);display:grid;place-items:center;z-index:9}
+  .modal .card{width:min(440px,92vw)} .hidden{display:none!important}
+  .toast{position:fixed;right:20px;bottom:20px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 16px;max-width:420px;z-index:10}
+  @media (max-width:860px){.app{grid-template-columns:1fr} aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap} .foot{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><div class="logo">CG</div><div><b>CodeGuardian AI</b><small>PR security gate</small></div></div>
+    <nav id="nav">
+      <a href="#/dashboard" data-r="dashboard">▦ Dashboard</a>
+      <a href="#/new" data-r="new">＋ New scan</a>
+      <a href="#/reports" data-r="reports">▤ Reports</a>
+      <a href="#/prs" data-r="prs">⑂ Pull requests</a>
+      <a href="#/agents" data-r="agents">◎ Agents</a>
+      <a href="#/memory" data-r="memory">◷ Memory</a>
+      <a href="#/evaluation" data-r="evaluation">△ Evaluation</a>
+    </nav>
+    <div class="foot">Agentic code review · LangGraph · A2A · MCP · Azure</div>
+  </aside>
+  <main>
+    <div class="top" id="badges"></div>
+    <div id="view"></div>
+  </main>
+</div>
+
+<div class="modal hidden" id="login">
+  <div class="card">
+    <h2>Connect to CodeGuardian</h2>
+    <p class="muted">Enter the orchestrator API key (Key Vault secret <code>orchestrator-api-key</code>, or <code>ORCHESTRATOR_API_KEY</code> in <code>.env</code>).</p>
+    <label>API key</label><input id="keyInput" type="password" autocomplete="off">
+    <div id="loginErr" class="err hidden" style="margin-top:10px"></div>
+    <div style="margin-top:14px"><button class="btn" id="keyBtn">Connect</button></div>
+  </div>
+</div>
+<div class="toast hidden" id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+// Report links are saved with PUBLIC_BASE_URL at scan time; always open them on the host/port in use now.
+const rel = u => { try { const x = new URL(u, location.origin); return x.pathname.startsWith("/reports/") ? x.pathname + x.search : (u || ""); } catch (e) { return u || ""; } };
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let KEY = ""; try { KEY = localStorage.getItem("cg_key") || ""; } catch (e) {}
+let timer = null;
+
+async function api(path, opts = {}) {
+  const r = await fetch(path, {...opts, headers: {"Content-Type": "application/json", "X-API-Key": KEY, ...(opts.headers || {})}});
+  if (r.status === 401) { showLogin("Invalid or missing API key."); throw new Error("unauthorised"); }
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(body.detail ? JSON.stringify(body.detail) : `HTTP ${r.status}`);
+  return body;
+}
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.remove("hidden"); setTimeout(() => t.classList.add("hidden"), 4000); }
+function showLogin(msg) { $("#login").classList.remove("hidden"); const e = $("#loginErr"); if (msg) { e.textContent = msg; e.classList.remove("hidden"); } }
+$("#keyBtn").onclick = async () => {
+  KEY = $("#keyInput").value.trim(); try { localStorage.setItem("cg_key", KEY); } catch (e) {}
+  $("#loginErr").classList.add("hidden");
+  try { await loadBadges(); $("#login").classList.add("hidden"); route(); } catch (e) {}
+};
+$("#keyInput").addEventListener("keydown", e => { if (e.key === "Enter") $("#keyBtn").click(); });
+
+function statusClass(s) { s = String(s || ""); return "s-" + (s.startsWith("running") ? "running" : s); }
+function pill(s) { const label = String(s || "—").replace("running:", "running · "); return `<span class="pill ${statusClass(s)}">${esc(label)}</span>`; }
+function sev(c) {
+  const b = (c && c.by_severity) || {}; if (!c) return '<span class="muted">—</span>';
+  return `<span class="sev"><span class="c">C ${b.critical ?? 0}</span><span class="M">M ${b.major ?? 0}</span><span class="m">m ${b.minor ?? 0}</span><span class="i">i ${b.info ?? 0}</span></span>`;
+}
+function ago(ts) { if (!ts) return ""; const d = (Date.now() - new Date(ts).getTime()) / 1000;
+  if (d < 60) return `${Math.round(d)}s ago`; if (d < 3600) return `${Math.round(d / 60)} min ago`; if (d < 86400) return `${Math.round(d / 3600)} h ago`; return new Date(ts).toLocaleString(); }
+function repoName(r) { return String(r || "").replace(/^https?:\/\/(www\.)?github\.com\//, "").replace(/\.git$/, ""); }
+const TERMINAL = ["completed", "approved", "blocked", "failed", "overridden"];
+
+async function loadBadges() {
+  const c = await api("/api/config");
+  $("#badges").innerHTML = [
+    `<span class="badge live">● <b>${esc(c.llm)}</b></span>`,
+    `<span class="badge">RAG <b>${esc(c.rag)}</b></span>`, `<span class="badge">Memory <b>${esc(c.memory)}</b></span>`,
+    `<span class="badge">Reports <b>${esc(c.storage)}</b></span>`, `<span class="badge">Agents <b>${esc(c.transport)}</b></span>`,
+    `<span class="badge">GitHub <b>${esc(c.github)}</b></span>`, c.foundry ? `<span class="badge">Foundry <b>report validator</b></span>` : ""].join("");
+}
+
+/* ---------------- views ---------------- */
+async function viewDashboard(el) {
+  const runs = await api("/api/scans?limit=100");
+  const n = s => runs.filter(r => r.status === s).length;
+  el.innerHTML = `<h1>Dashboard</h1>
+  <div class="grid g4">
+    ${[["Scans", runs.length], ["Completed", n("completed")], ["PRs approved", n("approved") + n("overridden")], ["PRs blocked", n("blocked")], ["Failed", n("failed")],
+       ["Running", runs.filter(r => String(r.status).startsWith("running") || r.status === "queued").length]]
+      .map(([l, v]) => `<div class="card kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("")}
+  </div>
+  <div class="card"><div class="row" style="margin-bottom:8px"><h2 style="margin:0">Recent scans</h2><div style="flex:0"><a class="btn" href="#/new">＋ New scan</a></div></div>
+  ${runsTable(runs.slice(0, 15))}</div>`;
+}
+function runsTable(runs) {
+  if (!runs.length) return '<p class="muted">No scans yet. Start one from <a href="#/new">New scan</a>.</p>';
+  return `<table><tr><th>Scan</th><th>Repository</th><th>Mode</th><th>Status</th><th>Findings</th><th>Updated</th></tr>
+  ${runs.map(r => `<tr class="click" onclick="location.hash='#/scan/${esc(r.scan_id)}'"><td><code>${esc(r.scan_id)}</code></td>
+    <td>${esc(repoName(r.repo))}${r.pr_number ? ` <span class="muted">#${esc(r.pr_number)}</span>` : ""}</td><td>${esc(r.mode)}</td>
+    <td>${pill(r.status)}</td><td>${sev(r.counts)}</td><td class="muted">${ago(r.updated)}</td></tr>`).join("")}</table>`;
+}
+
+function viewNew(el) {
+  el.innerHTML = `<h1>New scan</h1><div class="card" style="max-width:760px">
+    <label>Mode</label><div class="seg">
+      <label><input type="radio" name="mode" value="full" checked>Full repository scan</label>
+      <label><input type="radio" name="mode" value="pr">Pull request (gate decision)</label></div>
+    <label>Repository URL</label><input id="repo" placeholder="https://github.com/owner/repo.git">
+    <div class="row"><div><label>Branch / ref</label><input id="ref" value="main"></div></div>
+    <div id="prFields" class="hidden">
+      <div class="row"><div><label>PR number</label><input id="pr" type="number" value="1"></div>
+      <div><label>Repository full name (owner/name)</label><input id="full" placeholder="owner/repo"></div></div>
+      <label>Changed files (comma separated)</label><input id="changed" placeholder="app/db/users.py, app/services/session.py">
+      <p class="muted">Without a real GitHub PR, the gate runs on these files and posts to the dry-run log (or to GitHub when the App is configured).</p>
+    </div>
+    <div style="margin-top:16px"><button class="btn" id="go">Start scan</button></div></div>`;
+  const prBox = $("#prFields");
+  el.querySelectorAll('input[name=mode]').forEach(r => r.onchange = () => prBox.classList.toggle("hidden", r.value !== "pr" || !r.checked));
+  $("#repo").oninput = () => { const m = repoName($("#repo").value); if (m.includes("/")) $("#full").value = m; };
+  $("#go").onclick = async () => {
+    const mode = el.querySelector('input[name=mode]:checked').value, repo = $("#repo").value.trim();
+    if (!repo) return toast("Enter a repository URL");
+    const body = {repo, ref: $("#ref").value.trim() || "main", mode};
+    if (mode === "pr") Object.assign(body, {pr_number: +$("#pr").value || 1, repo_full_name: $("#full").value.trim() || repoName(repo),
+      head_sha: "0".repeat(40), changed_files: $("#changed").value.split(",").map(s => s.trim()).filter(Boolean)});
+    $("#go").disabled = true;
+    try { const r = await api("/scans", {method: "POST", body: JSON.stringify(body)}); location.hash = `#/scan/${r.scan_id}`; }
+    catch (e) { toast("Could not start scan: " + e.message); $("#go").disabled = false; }
+  };
+}
+
+const STEPS = [
+  ["prepare_repo", "Prepare repository", "clone (repo-mcp) · inventory · file groups"],
+  ["scan", "Scan (parallel groups)", "Scanner agent via A2A · analysers via MCP · LLM review"],
+  ["validate_findings", "Validate findings", "Code Validation Agent · evidence · memory · verdict"],
+  ["build_report", "Build report", "Report Generator Agent"],
+  ["validate_report", "Validate report", "Report Validation Agent · 9 checks + judgement"],
+  ["decide_pr", "Gate decision", "PR Gate Agent · deterministic policy", "pr"],
+  ["publish", "Publish", "HTML · PDF · JSON · memory · GitHub check"],
+  ["human_review", "Human review", "paused for reviewer override", "pr"],
+];
+function stepStates(run) {
+  const st = String(run.status || "queued"), steps = STEPS.filter(s => !s[3] || run.mode === "pr");
+  const ids = steps.map(s => s[0]); let cur = -1, mode = "pending";
+  if (st.startsWith("running:")) { cur = ids.indexOf(st.split(":")[1]); mode = "running"; }
+  else if (st === "failed") { const e = (run.errors || [""])[0] || ""; cur = ids.indexOf(e.split(":")[0]); mode = "failed"; }
+  else if (["completed", "approved", "overridden"].includes(st)) { cur = ids.length; mode = "done"; }
+  else if (st === "blocked") { cur = ids.indexOf("human_review"); mode = "waiting"; }
+  return steps.map((s, i) => {
+    let state = "pending";
+    if (mode === "done") state = (s[0] === "human_review" && st !== "overridden") ? "skipped" : "done";
+    else if (cur >= 0 && i < cur) state = "done";
+    else if (i === cur) state = mode;
+    else if (mode === "failed") state = "skipped";
+    if (st === "failed" && cur < 0) state = "skipped";
+    return {id: s[0], title: s[1], sub: s[2], state};
+  });
+}
+const STATE_LABEL = {pending: "Pending", running: "Running", done: "Done", failed: "Failed", waiting: "Waiting for reviewer", skipped: "Skipped"};
+const STATE_ICON = {pending: "", running: "", done: "✓", failed: "✕", waiting: "⏸", skipped: "–"};
+
+async function viewScan(el, id) {
+  const started = Date.now();
+  async function render() {
+    let run; try { run = await api(`/scans/${encodeURIComponent(id)}`); } catch (e) { el.innerHTML = `<div class="err">${esc(e.message)}</div>`; return true; }
+    const done = TERMINAL.includes(run.status), a = run.artifacts || {}, d = run.decision || {};
+    const dur = run.created && run.updated ? Math.max(0, (new Date(run.updated) - new Date(run.created)) / 1000) : null;
+    el.innerHTML = `<div class="row" style="align-items:flex-start"><div><h1 style="margin-bottom:4px">Scan <code>${esc(run.scan_id)}</code></h1>
+      <div class="muted">${esc(repoName(run.repo))} · ${esc(run.ref || "")} · ${esc(run.mode)} ${run.pr_number ? "· PR #" + esc(run.pr_number) : ""}</div></div>
+      <div style="flex:0;text-align:right">${pill(run.status)}</div></div>
+      <div class="grid" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);margin-top:16px">
+        <div class="steps">${stepStates(run).map(s => `<div class="step ${s.state}"><div class="dot">${STATE_ICON[s.state]}</div>
+          <div class="t"><b>${esc(s.title)}</b><small>${esc(s.sub)}</small></div><div class="st">${STATE_LABEL[s.state]}</div></div>`).join("")}</div>
+        <div>
+          <div class="card"><h2>Run summary</h2><table>
+            <tr><td class="muted">Mode</td><td>${esc(run.mode)}</td></tr>
+            <tr><td class="muted">Commit</td><td><code>${esc((run.commit || "").slice(0, 12)) || "—"}</code></td></tr>
+            <tr><td class="muted">Duration</td><td>${done && dur !== null ? dur.toFixed(0) + " s" : "running…"}</td></tr>
+            <tr><td class="muted">Findings</td><td>${sev(run.counts)} ${run.counts ? `<span class="muted">· total ${run.counts.total}</span>` : ""}</td></tr>
+            ${d.decision ? `<tr><td class="muted">Gate</td><td>${pill(d.decision === "APPROVE" ? "approved" : "blocked")} <div class="muted" style="margin-top:4px">${esc(d.reason)}</div></td></tr>` : ""}
+          </table></div>
+          ${(run.errors || []).length ? `<div class="card"><h2>Error</h2><div class="err">${esc(run.errors.join("\n"))}</div></div>` : ""}
+          ${a.html ? `<div class="card"><h2>Report</h2><div class="row"><a class="btn" target="_blank" href="${esc(rel(a.html))}">Open HTML</a>
+            <a class="btn ghost" target="_blank" href="${esc(rel(a.pdf))}">PDF</a><a class="btn ghost" target="_blank" href="${esc(rel(a.json))}">JSON</a></div>
+            <div style="margin-top:10px"><button class="btn ghost" id="prev">Preview below</button></div></div>` : ""}
+          ${run.status === "blocked" ? `<div class="card"><h2>Human override</h2><p class="muted">Approve this blocked PR with a recorded reason.</p>
+            <label>Reviewer</label><input id="rv" placeholder="team-lead"><label>Reason</label><input id="rs" placeholder="Accepted risk, ticket SEC-123">
+            <div style="margin-top:12px"><button class="btn" id="ovr">Approve with override</button></div></div>` : ""}
+          ${run.override ? `<div class="card"><h2>Override</h2><p>${esc(run.override.reviewer)} · ${esc(run.override.timestamp)}<br><span class="muted">${esc(run.override.reason)}</span></p></div>` : ""}
+        </div></div><div id="frame"></div>`;
+    if ($("#prev")) $("#prev").onclick = () => { $("#frame").innerHTML = `<div class="card"><iframe src="${esc(rel(a.html))}"></iframe></div>`; };
+    if ($("#ovr")) $("#ovr").onclick = async () => {
+      const body = {reviewer: $("#rv").value.trim(), reason: $("#rs").value.trim(), approve: true};
+      if (!body.reviewer || body.reason.length < 5) return toast("Reviewer and a reason (5+ characters) are required");
+      try { await api(`/scans/${encodeURIComponent(id)}/override`, {method: "POST", body: JSON.stringify(body)}); toast("Override submitted"); poll(); }
+      catch (e) { toast("Override failed: " + e.message); }
+    };
+    return done;
+  }
+  function poll() { clearInterval(timer); timer = setInterval(async () => { if (await render()) clearInterval(timer); }, 2500); }
+  if (!(await render())) poll();
+}
+
+async function viewReports(el) {
+  const runs = (await api("/api/scans?limit=200")).filter(r => r.artifacts && r.artifacts.html);
+  el.innerHTML = `<h1>Reports</h1><div class="card">${!runs.length ? '<p class="muted">No reports yet.</p>' :
+    `<table><tr><th>Scan</th><th>Repository</th><th>Status</th><th>Findings</th><th>Generated</th><th>Report</th></tr>
+    ${runs.map(r => `<tr><td><a href="#/scan/${esc(r.scan_id)}"><code>${esc(r.scan_id)}</code></a></td><td>${esc(repoName(r.repo))}</td>
+      <td>${pill(r.status)}</td><td>${sev(r.counts)}</td><td class="muted">${ago(r.updated)}</td>
+      <td><a target="_blank" href="${esc(rel(r.artifacts.html))}">HTML</a> · <a target="_blank" href="${esc(rel(r.artifacts.pdf))}">PDF</a> · <a target="_blank" href="${esc(rel(r.artifacts.json))}">JSON</a></td></tr>`).join("")}</table>`}</div>`;
+}
+
+async function viewPRs(el) {
+  const runs = (await api("/api/scans?limit=200")).filter(r => r.mode === "pr");
+  el.innerHTML = `<h1>Pull requests</h1><div class="card"><p class="muted">PR scans come from the GitHub webhook, or from <a href="#/new">New scan</a> in PR mode.
+    Blocked PRs can be approved with a recorded human override.</p>
+    ${!runs.length ? '<p class="muted">No pull-request scans yet.</p>' : `<table><tr><th>PR</th><th>Repository</th><th>Decision</th><th>Status</th><th>Findings</th><th>Updated</th></tr>
+    ${runs.map(r => `<tr class="click" onclick="location.hash='#/scan/${esc(r.scan_id)}'"><td>#${esc(r.pr_number)}</td><td>${esc(r.repo_full_name || repoName(r.repo))}</td>
+      <td>${r.decision ? pill(r.decision === "APPROVE" ? "approved" : "blocked") : "—"}</td><td>${pill(r.status)}</td><td>${sev(r.counts)}</td><td class="muted">${ago(r.updated)}</td></tr>`).join("")}</table>`}</div>`;
+}
+
+async function viewAgents(el) {
+  el.innerHTML = `<h1>Agents</h1><p class="muted">Checking every service over its internal address…</p>`;
+  const items = await api("/api/agents");
+  el.innerHTML = `<div class="row"><h1>Agents</h1><div style="flex:0"><button class="btn ghost" onclick="route()">Refresh</button></div></div>
+  <div class="grid g3">${items.map(a => `<div class="card"><div class="row" style="align-items:flex-start"><div><b>${esc(a.name)}</b><div class="muted">${esc(a.kind)}${a.protocol ? " · A2A " + esc(a.protocol) : ""}</div></div>
+    <div style="flex:0">${pill(a.status)}</div></div>
+    ${a.description ? `<p class="muted" style="margin:10px 0 6px">${esc(a.description)}</p>` : ""}
+    ${a.skills && a.skills.length ? `<div class="chips">${a.skills.map(s => `<span>${esc(s)}</span>`).join("")}</div>` : ""}
+    ${a.url ? `<div class="muted" style="margin-top:8px;font-size:12px"><code>${esc(a.url)}</code></div>` : ""}
+    ${a.error ? `<div class="err" style="margin-top:8px">${esc(a.error)}</div>` : ""}</div>`).join("")}</div>`;
+}
+
+async function viewMemory(el) {
+  const m = await api("/api/memory");
+  el.innerHTML = `<h1>Memory</h1>
+  <div class="card"><h2>Mark a finding</h2><p class="muted">The fingerprint is in the JSON report of a finding. False positives and accepted risks are suppressed in later scans.</p>
+    <div class="row"><div><label>Repository</label><input id="fr" placeholder="https://github.com/owner/repo.git"></div><div><label>Fingerprint</label><input id="ff"></div></div>
+    <div class="row"><div><label>Decision</label><select id="fd"><option value="false_positive">False positive</option><option value="accepted_risk">Accepted risk</option><option value="fixed">Fixed</option></select></div>
+    <div><label>User</label><input id="fu" placeholder="your name"></div><div><label>Reason</label><input id="fz"></div></div>
+    <div style="margin-top:12px"><button class="btn" id="fb">Save feedback</button></div></div>
+  <div class="card"><h2>Developer feedback (${m.feedback.length})</h2>${!m.feedback.length ? '<p class="muted">None yet.</p>' :
+    `<table><tr><th>Repository</th><th>Fingerprint</th><th>Decision</th><th>User</th><th>Reason</th><th>When</th></tr>${m.feedback.map(f => `<tr><td>${esc(f.repo)}</td><td><code>${esc(f.fingerprint)}</code></td><td>${esc(f.decision)}</td><td>${esc(f.user)}</td><td>${esc(f.reason)}</td><td class="muted">${ago(f.timestamp)}</td></tr>`).join("")}</table>`}</div>
+  <div class="card"><h2>Human overrides (${m.overrides.length})</h2>${!m.overrides.length ? '<p class="muted">None yet.</p>' :
+    `<table><tr><th>Scan</th><th>PR</th><th>Reviewer</th><th>Reason</th><th>When</th></tr>${m.overrides.map(o => `<tr><td><a href="#/scan/${esc(o.scan_id)}"><code>${esc(o.scan_id)}</code></a></td><td>#${esc(o.pr_number)}</td><td>${esc(o.reviewer)}</td><td>${esc(o.reason)}</td><td class="muted">${ago(o.timestamp)}</td></tr>`).join("")}</table>`}</div>`;
+  $("#fb").onclick = async () => {
+    const body = {repo: $("#fr").value.trim(), fingerprint: $("#ff").value.trim(), decision: $("#fd").value, user: $("#fu").value.trim(), reason: $("#fz").value.trim()};
+    if (!body.repo || !body.fingerprint || !body.user) return toast("Repository, fingerprint and user are required");
+    try { await api("/feedback", {method: "POST", body: JSON.stringify(body)}); toast("Feedback saved"); route(); } catch (e) { toast("Failed: " + e.message); }
+  };
+}
+
+function viewEvaluation(el) {
+  const rows = [["Seeded defects found (recall)", "25 / 25", "100 %"], ["False positives in final report", "0", "precision 100 %"],
+    ["Scanner precision before validation", "25 / 29", "86.2 %"], ["PR decisions correct", "10 / 10", "incl. prompt-injection PR"],
+    ["Knowledge retrieval hits (top-5)", "10 / 10", "local BM25"], ["Report validity (9 mechanical checks)", "9 / 9", "100 %"]];
+  el.innerHTML = `<h1>Evaluation</h1><div class="card"><p class="muted">Measured with <code>python -m evaluation.evaluate</code>, <code>evaluate_prs</code> and <code>rag.evaluate_retrieval</code>
+    in deterministic mode (see <code>docs/EVALUATION.md</code>). The detectors and the seeded repository were built together, so treat these as an end-to-end check;
+    add your Azure OpenAI experiment results (prompt v1/v2, RAG on/off) to the evaluation sheet.</p>
+    <table><tr><th>Metric</th><th>Result</th><th>Note</th></tr>${rows.map(r => `<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td class="muted">${r[2]}</td></tr>`).join("")}</table></div>`;
+}
+
+/* ---------------- router ---------------- */
+async function route() {
+  clearInterval(timer);
+  const [, name = "dashboard", arg] = (location.hash || "#/dashboard").split("/");
+  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("active", a.dataset.r === (name === "scan" ? "dashboard" : name)));
+  const el = $("#view");
+  try {
+    if (name === "new") viewNew(el); else if (name === "scan") await viewScan(el, decodeURIComponent(arg || ""));
+    else if (name === "reports") await viewReports(el); else if (name === "prs") await viewPRs(el);
+    else if (name === "agents") await viewAgents(el); else if (name === "memory") await viewMemory(el);
+    else if (name === "evaluation") viewEvaluation(el); else await viewDashboard(el);
+  } catch (e) { if (e.message !== "unauthorised") el.innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+}
+window.addEventListener("hashchange", route);
+(async () => { if (!KEY) { try { await loadBadges(); route(); } catch (e) { showLogin(); } return; }
+  try { await loadBadges(); route(); } catch (e) {} })();
+</script>
+</body>
+</html>

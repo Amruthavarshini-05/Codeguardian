@@ -1,0 +1,6 @@
+# The seeded evaluation repository contains deliberate, fake secrets.
+[extend]
+useDefault = true
+[allowlist]
+description = "seeded test fixtures"
+paths = ['''evaluation/seeded_repo/''', '''evaluation/pr_cases/''']

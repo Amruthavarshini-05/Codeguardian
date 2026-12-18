@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.work/
+.data/
+rag/index/
+evaluation/results/*.json
+!evaluation/results/.gitkeep
+*.sqlite

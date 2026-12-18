@@ -1,0 +1,51 @@
+# Filebeat: ships the JSON logs of the CodeGuardian containers to Elasticsearch.
+# Only containers with the label codeguardian.logs=true (set in docker-compose.yml) are kept,
+# so logs of other apps on the same Docker host are ignored.
+filebeat.inputs:
+  - type: filestream
+    id: codeguardian-containers
+    paths:
+      - /var/lib/docker/containers/*/*.log
+    prospector.scanner.symlinks: true
+    parsers:
+      - container:
+          stream: all
+          format: docker
+
+processors:
+  - add_docker_metadata:
+      host: "unix:///var/run/docker.sock"
+  - drop_event:
+      when:
+        not:
+          equals:
+            container.labels.codeguardian_logs: "true"
+  # Our services log one JSON object per line: {"ts","level","logger","scan_id","msg",...}
+  - decode_json_fields:
+      fields: ["message"]
+      target: "cg"
+      max_depth: 2
+      overwrite_keys: false
+      add_error_key: false
+  - copy_fields:
+      fields:
+        - from: container.labels.com_docker_compose_service
+          to: service.name
+      fail_on_error: false
+      ignore_missing: true
+  - copy_fields:
+      fields:
+        - from: cg.level
+          to: log.level
+      fail_on_error: false
+      ignore_missing: true
+
+output.elasticsearch:
+  hosts: ["http://elasticsearch:9200"]
+
+# Default Filebeat data stream (filebeat-8.17.0); Kibana data view "filebeat-*" is created by kibana-setup.
+setup.template.enabled: true
+setup.ilm.enabled: true
+
+logging.level: warning
+logging.to_stderr: true

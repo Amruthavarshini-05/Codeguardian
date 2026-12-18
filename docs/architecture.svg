@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4b5563"/></marker></defs>
+<defs><marker id="ahy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f3c969"/></marker></defs>
+<defs><marker id="ahw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c9d8ee"/></marker></defs>
+<rect width="1600" height="980" fill="#ffffff"/>
+<text x="40" y="30" font-size="20" font-weight="700" fill="#0f2f57" text-anchor="start">CodeGuardian AI — solution architecture on Microsoft Azure</text>
+<rect x="70" y="48" width="300" height="82" rx="10" fill="#f3f4f6" stroke="#1f2937" stroke-opacity="0.35"/>
+<text x="84" y="72" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">Developer / scheduler</text>
+<text x="84" y="91" font-size="11.5" font-weight="400" fill="#4b5563" text-anchor="start">POST /scans (full repo) · GET reports</text>
+<text x="84" y="107" font-size="11.5" font-weight="400" fill="#4b5563" text-anchor="start">POST /feedback (false positive, risk)</text>
+<rect x="420" y="48" width="380" height="82" rx="10" fill="#f3f4f6" stroke="#1f2937" stroke-opacity="0.35"/>
+<text x="434" y="72" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">GitHub repository</text>
+<text x="434" y="91" font-size="11.5" font-weight="400" fill="#4b5563" text-anchor="start">pull_request opened / synchronize / reopened</text>
+<text x="434" y="107" font-size="11.5" font-weight="400" fill="#4b5563" text-anchor="start">branch protection requires check 'CodeGuardian AI'</text>
+<rect x="850" y="48" width="250" height="82" rx="10" fill="#f3f4f6" stroke="#1f2937" stroke-opacity="0.35"/>
+<text x="864" y="72" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">Reviewer (human-in-the-loop)</text>
+<text x="864" y="91" font-size="11.5" font-weight="400" fill="#4b5563" text-anchor="start">override a blocked PR with reason</text>
+<text x="864" y="107" font-size="11.5" font-weight="400" fill="#4b5563" text-anchor="start">audited in Cosmos DB</text>
+<rect x="40" y="150" width="1090" height="740" rx="14" fill="#fbfcfe" stroke="#9aa9bd" stroke-dasharray="7 5"/>
+<text x="1115" y="880" font-size="12.5" font-weight="600" fill="#5b6675" text-anchor="end">Azure Container Apps environment · cae-codeguardian · images from ACR</text>
+<rect x="70" y="180" width="1030" height="208" rx="12" fill="#0f2f57"/>
+<text x="88" y="206" font-size="16" font-weight="700" fill="#ffffff" text-anchor="start">Orchestrator Agent</text>
+<text x="250" y="206" font-size="12" font-weight="500" fill="#c9d8ee" text-anchor="start">FastAPI + LangGraph StateGraph · external ingress (only public endpoint)</text>
+<text x="1085" y="206" font-size="11.5" font-weight="500" fill="#c9d8ee" text-anchor="end">checkpointer: SQLite on Azure Files (pause / resume)</text>
+<rect x="88" y="226" width="124" height="34" rx="17" fill="#1d4f8f" stroke="#9fb8dc"/>
+<text x="150.0" y="247.5" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">prepare_repo</text>
+<rect x="228" y="226" width="124" height="34" rx="17" fill="#2a6cb8" stroke="#9fb8dc"/>
+<text x="290.0" y="247.5" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">scan × N</text>
+<rect x="368" y="226" width="124" height="34" rx="17" fill="#1d4f8f" stroke="#9fb8dc"/>
+<text x="430.0" y="247.5" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">validate_findings</text>
+<rect x="508" y="226" width="124" height="34" rx="17" fill="#1d4f8f" stroke="#9fb8dc"/>
+<text x="570.0" y="247.5" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">build_report</text>
+<rect x="648" y="226" width="124" height="34" rx="17" fill="#1d4f8f" stroke="#9fb8dc"/>
+<text x="710.0" y="247.5" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">validate_report</text>
+<rect x="788" y="226" width="124" height="34" rx="17" fill="#1d4f8f" stroke="#9fb8dc"/>
+<text x="850.0" y="247.5" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">decide_pr</text>
+<rect x="928" y="226" width="124" height="34" rx="17" fill="#1d4f8f" stroke="#9fb8dc"/>
+<text x="990.0" y="247.5" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">publish</text>
+<line x1="212" y1="243" x2="226" y2="243" stroke="#c9d8ee" stroke-width="1.6" marker-end="url(#ahw)"/>
+<line x1="352" y1="243" x2="366" y2="243" stroke="#c9d8ee" stroke-width="1.6" marker-end="url(#ahw)"/>
+<line x1="492" y1="243" x2="506" y2="243" stroke="#c9d8ee" stroke-width="1.6" marker-end="url(#ahw)"/>
+<line x1="632" y1="243" x2="646" y2="243" stroke="#c9d8ee" stroke-width="1.6" marker-end="url(#ahw)"/>
+<line x1="772" y1="243" x2="786" y2="243" stroke="#c9d8ee" stroke-width="1.6" marker-end="url(#ahw)"/>
+<line x1="912" y1="243" x2="926" y2="243" stroke="#c9d8ee" stroke-width="1.6" marker-end="url(#ahw)"/>
+<path d="M710,260 C710,300 570,300 570,262" fill="none" stroke="#f3c969" stroke-width="1.6" marker-end="url(#ahy)"/>
+<text x="640" y="312" font-size="11" font-weight="600" fill="#f3c969" text-anchor="middle">defects → rebuild (max 2)</text>
+<rect x="788" y="300" width="124" height="30" rx="17" fill="#7a1f1f" stroke="#9fb8dc"/>
+<text x="850.0" y="319.5" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">fail → BLOCK</text>
+<line x1="772" y1="252" x2="830" y2="298" stroke="#e7a3a3" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#ahw)"/>
+<rect x="928" y="300" width="124" height="30" rx="17" fill="#5a3d8a" stroke="#9fb8dc"/>
+<text x="990.0" y="319.5" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">human_review ⏸</text>
+<line x1="990" y1="260" x2="990" y2="298" stroke="#c9d8ee" stroke-width="1.4" marker-end="url(#ahw)"/>
+<text x="88" y="288" font-size="11" font-weight="500" fill="#c9d8ee" text-anchor="start">fan-out per file group (Send);</text>
+<text x="88" y="303" font-size="11" font-weight="500" fill="#c9d8ee" text-anchor="start">reducer merges candidate findings</text>
+<text x="88" y="352" font-size="11.5" font-weight="500" fill="#ffffff" text-anchor="start">API  POST /scans · GET /scans/{id} · POST /scans/{id}/override · POST /feedback · GET /reports/{id} (signed) · POST /webhooks/github (HMAC verified, de-duplicated)</text>
+<text x="88" y="372" font-size="11.5" font-weight="500" fill="#9fc1ea" text-anchor="start">Deterministic gate policy in code · global time budget · retries · fail closed on any error or timeout</text>
+<rect x="70" y="400" width="1030" height="22" rx="6" fill="#d7ece8"/>
+<text x="585" y="415" font-size="11.5" font-weight="600" fill="#0b4f44" text-anchor="middle">A2A · JSON-RPC message/send · agent cards at /.well-known/agent-card.json · signed short-lived service tokens · one correlation id</text>
+<line x1="585" y1="388" x2="585" y2="399" stroke="#4b5563" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="165" y1="422" x2="165" y2="436" stroke="#2f6f63" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="70" y="438" width="190" height="150" rx="10" fill="#e6f4f1" stroke="#0b4f44" stroke-opacity="0.35"/>
+<text x="84" y="462" font-size="13" font-weight="700" fill="#0b4f44" text-anchor="start">Repo Scanner Agent</text>
+<text x="84" y="479" font-size="11.5" font-weight="600" fill="#2f6f63" text-anchor="start">scan_files · scan_diff</text>
+<text x="84" y="498" font-size="11.5" font-weight="400" fill="#2f6f63" text-anchor="start">Plan: rank risky files</text>
+<text x="84" y="514" font-size="11.5" font-weight="400" fill="#2f6f63" text-anchor="start">Act: static tools via MCP +</text>
+<text x="84" y="530" font-size="11.5" font-weight="400" fill="#2f6f63" text-anchor="start">LLM review of top files</text>
+<text x="84" y="546" font-size="11.5" font-weight="400" fill="#2f6f63" text-anchor="start">Reflect: evidence check,</text>
+<text x="84" y="562" font-size="11.5" font-weight="400" fill="#2f6f63" text-anchor="start">dedupe, RAG citations</text>
+<line x1="375" y1="422" x2="375" y2="436" stroke="#2f6f63" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="280" y="438" width="190" height="150" rx="10" fill="#e6f4f1" stroke="#0b4f44" stroke-opacity="0.35"/>
+<text x="294" y="462" font-size="13" font-weight="700" fill="#0b4f44" text-anchor="start">Code Validation Agent</text>
+<text x="294" y="479" font-size="11.5" font-weight="600" fill="#2f6f63" text-anchor="start">validate_findings</text>
+<text x="294" y="498" font-size="11.5" font-weight="400" fill="#2f6f63" text-anchor="start">Snippet must exist at lines</text>
+<text x="294" y="514" font-size="11.5" font-weight="400" fill="#2f6f63" text-anchor="start">Memory: suppress accepted</text>
+<text x="294" y="530" font-size="11.5" font-weight="400" fill="#2f6f63" text-anchor="start">false positives</text>
+<text x="294" y="546" font-size="11.5" font-weight="400" fill="#2f6f63" text-anchor="start">LLM verdict + guard-rails</text>
+<text x="294" y="562" font-size="11.5" font-weight="400" fill="#2f6f63" text-anchor="start">(cannot overrule 2 tools)</text>
+<line x1="585" y1="422" x2="585" y2="436" stroke="#2f6f63" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="490" y="438" width="190" height="150" rx="10" fill="#e6f4f1" stroke="#0b4f44" stroke-opacity="0.35"/>
+<text x="504" y="462" font-size="13" font-weight="700" fill="#0b4f44" text-anchor="start">Report Generator Agent</text>
+<text x="504" y="479" font-size="11.5" font-weight="600" fill="#2f6f63" text-anchor="start">build_report · render_report</text>
+<text x="504" y="498" font-size="11.5" font-weight="400" fill="#2f6f63" text-anchor="start">Group, order, explain</text>
+<text x="504" y="514" font-size="11.5" font-weight="400" fill="#2f6f63" text-anchor="start">new / existing / fixed</text>
+<text x="504" y="530" font-size="11.5" font-weight="400" fill="#2f6f63" text-anchor="start">Mask secrets</text>
+<text x="504" y="546" font-size="11.5" font-weight="400" fill="#2f6f63" text-anchor="start">HTML · PDF · JSON</text>
+<text x="504" y="562" font-size="11.5" font-weight="400" fill="#2f6f63" text-anchor="start">Repairs reported defects</text>
+<line x1="795" y1="422" x2="795" y2="436" stroke="#2f6f63" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="700" y="438" width="190" height="150" rx="10" fill="#e6f4f1" stroke="#0b4f44" stroke-opacity="0.35"/>
+<text x="714" y="462" font-size="13" font-weight="700" fill="#0b4f44" text-anchor="start">Report Validation Agent</text>
+<text x="714" y="479" font-size="11.5" font-weight="600" fill="#2f6f63" text-anchor="start">validate_report</text>
+<text x="714" y="498" font-size="11.5" font-weight="400" fill="#2f6f63" text-anchor="start">9 mechanical checks in code:</text>
+<text x="714" y="514" font-size="11.5" font-weight="400" fill="#2f6f63" text-anchor="start">paths, lines, evidence,</text>
+<text x="714" y="530" font-size="11.5" font-weight="400" fill="#2f6f63" text-anchor="start">counts, ids, CVEs, masking</text>
+<text x="714" y="546" font-size="11.5" font-weight="400" fill="#2f6f63" text-anchor="start">Judgement: Foundry-hosted</text>
+<text x="714" y="562" font-size="11.5" font-weight="400" fill="#2f6f63" text-anchor="start">agent (or Azure OpenAI)</text>
+<line x1="1005" y1="422" x2="1005" y2="436" stroke="#2f6f63" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="910" y="438" width="190" height="150" rx="10" fill="#e6f4f1" stroke="#0b4f44" stroke-opacity="0.35"/>
+<text x="924" y="462" font-size="13" font-weight="700" fill="#0b4f44" text-anchor="start">PR Gate Agent</text>
+<text x="924" y="479" font-size="11.5" font-weight="600" fill="#2f6f63" text-anchor="start">decide_pr · publish_result</text>
+<text x="924" y="498" font-size="11.5" font-weight="400" fill="#2f6f63" text-anchor="start">Policy in code (sec. 4.4):</text>
+<text x="924" y="514" font-size="11.5" font-weight="400" fill="#2f6f63" text-anchor="start">critical/major vuln, bug,</text>
+<text x="924" y="530" font-size="11.5" font-weight="400" fill="#2f6f63" text-anchor="start">error → BLOCK</text>
+<text x="924" y="546" font-size="11.5" font-weight="400" fill="#2f6f63" text-anchor="start">Check run + annotations</text>
+<text x="924" y="562" font-size="11.5" font-weight="400" fill="#2f6f63" text-anchor="start">Review: approve / block</text>
+<rect x="70" y="604" width="1030" height="22" rx="6" fill="#e6def8"/>
+<text x="585" y="619" font-size="11.5" font-weight="600" fill="#3d2a7a" text-anchor="middle">MCP · streamable HTTP at /mcp · tools return normalised Finding JSON · internal ingress only</text>
+<line x1="165" y1="588" x2="165" y2="603" stroke="#5b4a94" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="375" y1="588" x2="375" y2="603" stroke="#5b4a94" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="585" y1="588" x2="585" y2="603" stroke="#5b4a94" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="795" y1="588" x2="795" y2="603" stroke="#5b4a94" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="1005" y1="588" x2="1005" y2="603" stroke="#5b4a94" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="235" y1="626" x2="235" y2="640" stroke="#5b4a94" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="70" y="642" width="330" height="118" rx="10" fill="#efeafb" stroke="#3d2a7a" stroke-opacity="0.35"/>
+<text x="84" y="666" font-size="13.5" font-weight="700" fill="#3d2a7a" text-anchor="start">repo-mcp</text>
+<text x="84" y="685" font-size="11.5" font-weight="400" fill="#5b4a94" text-anchor="start">clone_repo · file_inventory · list_files</text>
+<text x="84" y="701" font-size="11.5" font-weight="400" fill="#5b4a94" text-anchor="start">read_file · read_lines · search_code</text>
+<text x="84" y="717" font-size="11.5" font-weight="400" fill="#5b4a94" text-anchor="start">get_file_hash · sandbox + path-traversal guard</text>
+<text x="84" y="733" font-size="11.5" font-weight="400" fill="#5b4a94" text-anchor="start">read-only; repository code never executed</text>
+<line x1="585" y1="626" x2="585" y2="640" stroke="#5b4a94" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="420" y="642" width="330" height="118" rx="10" fill="#efeafb" stroke="#3d2a7a" stroke-opacity="0.35"/>
+<text x="434" y="666" font-size="13.5" font-weight="700" fill="#3d2a7a" text-anchor="start">analysis-mcp</text>
+<text x="434" y="685" font-size="11.5" font-weight="400" fill="#5b4a94" text-anchor="start">run_semgrep · run_bandit · run_linter (ruff)</text>
+<text x="434" y="701" font-size="11.5" font-weight="400" fill="#5b4a94" text-anchor="start">run_dependency_audit (pip-audit)</text>
+<text x="434" y="717" font-size="11.5" font-weight="400" fill="#5b4a94" text-anchor="start">run_secret_scan (gitleaks) · run_builtin_rules</text>
+<text x="434" y="733" font-size="11.5" font-weight="400" fill="#5b4a94" text-anchor="start">deterministic evidence, no LLM</text>
+<line x1="935" y1="626" x2="935" y2="640" stroke="#5b4a94" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="770" y="642" width="330" height="118" rx="10" fill="#efeafb" stroke="#3d2a7a" stroke-opacity="0.35"/>
+<text x="784" y="666" font-size="13.5" font-weight="700" fill="#3d2a7a" text-anchor="start">github-mcp</text>
+<text x="784" y="685" font-size="11.5" font-weight="400" fill="#5b4a94" text-anchor="start">get_pr_files · get_pr_diff</text>
+<text x="784" y="701" font-size="11.5" font-weight="400" fill="#5b4a94" text-anchor="start">create_check_run · update_check_run</text>
+<text x="784" y="717" font-size="11.5" font-weight="400" fill="#5b4a94" text-anchor="start">submit_review · post_comment</text>
+<text x="784" y="733" font-size="11.5" font-weight="400" fill="#5b4a94" text-anchor="start">GitHub App token, separate write scope</text>
+<rect x="70" y="776" width="500" height="92" rx="10" fill="#fff7e6" stroke="#6b4500" stroke-opacity="0.35"/>
+<text x="84" y="800" font-size="13" font-weight="700" fill="#6b4500" text-anchor="start">Shared volumes (Azure Files)</text>
+<text x="84" y="819" font-size="11.5" font-weight="400" fill="#7a5b1f" text-anchor="start">/work: sandboxed clones shared by repo-mcp and analysis-mcp</text>
+<text x="84" y="835" font-size="11.5" font-weight="400" fill="#7a5b1f" text-anchor="start">/data: orchestrator LangGraph checkpoints</text>
+<text x="84" y="851" font-size="11.5" font-weight="400" fill="#7a5b1f" text-anchor="start">Memory and reports live in Cosmos DB and Blob Storage</text>
+<rect x="590" y="776" width="510" height="92" rx="10" fill="#fff7e6" stroke="#6b4500" stroke-opacity="0.35"/>
+<text x="604" y="800" font-size="13" font-weight="700" fill="#6b4500" text-anchor="start">Identity and network</text>
+<text x="604" y="819" font-size="11.5" font-weight="400" fill="#7a5b1f" text-anchor="start">One user-assigned managed identity: Entra ID to every Azure service</text>
+<text x="604" y="835" font-size="11.5" font-weight="400" fill="#7a5b1f" text-anchor="start">Secrets as Key Vault references; nothing in code or images</text>
+<text x="604" y="851" font-size="11.5" font-weight="400" fill="#7a5b1f" text-anchor="start">Internal ingress for 8 apps; scale 1–5 replicas on HTTP concurrency</text>
+<path d="M1100,700 L1118,700 L1118,140 L700,140 L700,132" fill="none" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text transform="translate(1112,520) rotate(-90)" font-size="11" font-weight="600" fill="#6b7280" text-anchor="middle">GitHub Checks / Reviews API</text>
+<line x1="560" y1="131" x2="560" y2="178" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="566" y="168" font-size="11" font-weight="600" fill="#1f2937" text-anchor="start">signed webhook</text>
+<line x1="220" y1="131" x2="220" y2="178" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="226" y="168" font-size="11" font-weight="600" fill="#1f2937" text-anchor="start">HTTPS + API key</text>
+<line x1="975" y1="131" x2="975" y2="178" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="981" y="168" font-size="11" font-weight="600" fill="#1f2937" text-anchor="start">override → resume</text>
+<rect x="1180" y="150" width="380" height="80" rx="10" fill="#eaf2fb" stroke="#0f3d73" stroke-opacity="0.35"/>
+<text x="1194" y="174" font-size="13" font-weight="700" fill="#0f3d73" text-anchor="start">Azure OpenAI</text>
+<text x="1194" y="193" font-size="11.5" font-weight="400" fill="#3f5f86" text-anchor="start">deployment 'chat': reasoning, validation</text>
+<text x="1194" y="209" font-size="11.5" font-weight="400" fill="#3f5f86" text-anchor="start">deployment 'embed': RAG embeddings</text>
+<line x1="1150" y1="190" x2="1178" y2="190" stroke="#3f5f86" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="1180" y="242" width="380" height="80" rx="10" fill="#eaf2fb" stroke="#0f3d73" stroke-opacity="0.35"/>
+<text x="1194" y="266" font-size="13" font-weight="700" fill="#0f3d73" text-anchor="start">Azure AI Search</text>
+<text x="1194" y="285" font-size="11.5" font-weight="400" fill="#3f5f86" text-anchor="start">cg-knowledge: OWASP, CWE, guides, org rules</text>
+<text x="1194" y="301" font-size="11.5" font-weight="400" fill="#3f5f86" text-anchor="start">hybrid search (keyword + vector), top-k 5</text>
+<line x1="1150" y1="282" x2="1178" y2="282" stroke="#3f5f86" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="1180" y="334" width="380" height="80" rx="10" fill="#eaf2fb" stroke="#0f3d73" stroke-opacity="0.35"/>
+<text x="1194" y="358" font-size="13" font-weight="700" fill="#0f3d73" text-anchor="start">Azure Cosmos DB (NoSQL)</text>
+<text x="1194" y="377" font-size="11.5" font-weight="400" fill="#3f5f86" text-anchor="start">findings · feedback · runs · overrides</text>
+<text x="1194" y="393" font-size="11.5" font-weight="400" fill="#3f5f86" text-anchor="start">deliveries (webhook de-dup), key = repo</text>
+<line x1="1150" y1="374" x2="1178" y2="374" stroke="#3f5f86" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="1180" y="426" width="380" height="80" rx="10" fill="#eaf2fb" stroke="#0f3d73" stroke-opacity="0.35"/>
+<text x="1194" y="450" font-size="13" font-weight="700" fill="#0f3d73" text-anchor="start">Azure Blob Storage</text>
+<text x="1194" y="469" font-size="11.5" font-weight="400" fill="#3f5f86" text-anchor="start">reports/{scan_id}/report.html|pdf|json</text>
+<text x="1194" y="485" font-size="11.5" font-weight="400" fill="#3f5f86" text-anchor="start">served via signed orchestrator links</text>
+<line x1="1150" y1="466" x2="1178" y2="466" stroke="#3f5f86" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="1180" y="518" width="380" height="80" rx="10" fill="#eaf2fb" stroke="#0f3d73" stroke-opacity="0.35"/>
+<text x="1194" y="542" font-size="13" font-weight="700" fill="#0f3d73" text-anchor="start">Foundry Agent Service</text>
+<text x="1194" y="561" font-size="11.5" font-weight="400" fill="#3f5f86" text-anchor="start">hosted report-validator agent</text>
+<text x="1194" y="577" font-size="11.5" font-weight="400" fill="#3f5f86" text-anchor="start">agent as a service (Phase 11A)</text>
+<line x1="1150" y1="558" x2="1178" y2="558" stroke="#3f5f86" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="1180" y="610" width="380" height="80" rx="10" fill="#eaf2fb" stroke="#0f3d73" stroke-opacity="0.35"/>
+<text x="1194" y="634" font-size="13" font-weight="700" fill="#0f3d73" text-anchor="start">Azure Key Vault</text>
+<text x="1194" y="653" font-size="11.5" font-weight="400" fill="#3f5f86" text-anchor="start">webhook, A2A, API key, GitHub App key</text>
+<text x="1194" y="669" font-size="11.5" font-weight="400" fill="#3f5f86" text-anchor="start">read by managed identity only</text>
+<line x1="1150" y1="650" x2="1178" y2="650" stroke="#3f5f86" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="1180" y="702" width="380" height="80" rx="10" fill="#eaf2fb" stroke="#0f3d73" stroke-opacity="0.35"/>
+<text x="1194" y="726" font-size="13" font-weight="700" fill="#0f3d73" text-anchor="start">Azure Container Registry</text>
+<text x="1194" y="745" font-size="11.5" font-weight="400" fill="#3f5f86" text-anchor="start">9 images, tagged with git commit</text>
+<text x="1194" y="761" font-size="11.5" font-weight="400" fill="#3f5f86" text-anchor="start">pulled with AcrPull identity</text>
+<line x1="1150" y1="742" x2="1178" y2="742" stroke="#3f5f86" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="1180" y="794" width="380" height="80" rx="10" fill="#eaf2fb" stroke="#0f3d73" stroke-opacity="0.35"/>
+<text x="1194" y="818" font-size="13" font-weight="700" fill="#0f3d73" text-anchor="start">Application Insights + Log Analytics</text>
+<text x="1194" y="837" font-size="11.5" font-weight="400" fill="#3f5f86" text-anchor="start">traces, tokens, findings, block rate</text>
+<text x="1194" y="853" font-size="11.5" font-weight="400" fill="#3f5f86" text-anchor="start">latency dashboard (KQL workbook)</text>
+<line x1="1150" y1="834" x2="1178" y2="834" stroke="#3f5f86" stroke-width="1.4" marker-end="url(#ah)"/>
+<line x1="1150" y1="190" x2="1150" y2="834" stroke="#3f5f86" stroke-width="2"/>
+<line x1="1131" y1="230" x2="1150" y2="230" stroke="#3f5f86" stroke-width="2"/>
+<text transform="translate(1143,560) rotate(-90)" font-size="11.5" font-weight="700" fill="#3f5f86" text-anchor="middle">Entra ID · managed identity · no keys</text>
+<rect x="70" y="918" width="16" height="16" rx="4" fill="#0f2f57" stroke="#6b7280" stroke-opacity="0.4"/>
+<text x="92" y="930.5" font-size="12" font-weight="500" fill="#374151" text-anchor="start">Orchestrator</text>
+<rect x="186.4" y="918" width="16" height="16" rx="4" fill="#e6f4f1" stroke="#6b7280" stroke-opacity="0.4"/>
+<text x="208.4" y="930.5" font-size="12" font-weight="500" fill="#374151" text-anchor="start">A2A agent</text>
+<rect x="281.2" y="918" width="16" height="16" rx="4" fill="#efeafb" stroke="#6b7280" stroke-opacity="0.4"/>
+<text x="303.2" y="930.5" font-size="12" font-weight="500" fill="#374151" text-anchor="start">MCP server</text>
+<rect x="383.2" y="918" width="16" height="16" rx="4" fill="#eaf2fb" stroke="#6b7280" stroke-opacity="0.4"/>
+<text x="405.2" y="930.5" font-size="12" font-weight="500" fill="#374151" text-anchor="start">Azure service</text>
+<rect x="506.8" y="918" width="16" height="16" rx="4" fill="#f3f4f6" stroke="#6b7280" stroke-opacity="0.4"/>
+<text x="528.8" y="930.5" font-size="12" font-weight="500" fill="#374151" text-anchor="start">External</text>
+<rect x="594.4" y="918" width="16" height="16" rx="4" fill="#fff7e6" stroke="#6b7280" stroke-opacity="0.4"/>
+<text x="616.4" y="930.5" font-size="12" font-weight="500" fill="#374151" text-anchor="start">Shared infrastructure</text>
+<text x="795.6" y="930.5" font-size="12" font-weight="500" fill="#374151" text-anchor="start">Solid arrows: requests (A2A / MCP / HTTPS) · dashed: GitHub API writes · ⏸ = LangGraph interrupt</text>
+</svg>

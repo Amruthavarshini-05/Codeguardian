@@ -1,0 +1,63 @@
+# Prometheus alert rules. Firing alerts go to Alertmanager, which posts them to Slack.
+groups:
+  - name: containers
+    rules:
+      - alert: ContainerDown
+        expr: up == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: "Container {{ $labels.service }} is DOWN"
+          description: "Prometheus could not reach {{ $labels.service }} ({{ $labels.instance }}) for more than 1 minute."
+
+      - alert: ServiceHighCPU
+        expr: rate(process_cpu_seconds_total{job="codeguardian"}[2m]) * 100 > 80
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: "High CPU in {{ $labels.service }}: {{ $value | printf \"%.0f\" }}%"
+          description: "{{ $labels.service }} has used more than 80% of a CPU core for 2 minutes."
+
+      - alert: HostHighCPU
+        expr: (1 - avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[2m]))) * 100 > 80
+        for: 2m
+        labels: {severity: warning, service: docker-host}
+        annotations:
+          summary: "Docker host CPU at {{ $value | printf \"%.0f\" }}%"
+          description: "Total CPU of the machine running the containers has been above 80% for 2 minutes."
+
+      - alert: HostHighMemory
+        expr: (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) * 100 > 90
+        for: 5m
+        labels: {severity: warning, service: docker-host}
+        annotations:
+          summary: "Docker host memory at {{ $value | printf \"%.0f\" }}%"
+          description: "Less than 10% memory is free on the machine running the containers."
+
+  - name: codeguardian
+    rules:
+      - alert: CodeGuardianHigh5xxRate
+        expr: |
+          sum by (app_name) (rate(fastapi_responses_total{status_code=~"5.."}[5m]))
+            / clamp_min(sum by (app_name) (rate(fastapi_responses_total[5m])), 0.001) > 0.05
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $labels.app_name }} returns more than 5% HTTP 5xx"
+          description: "More than 5% of responses from {{ $labels.app_name }} were server errors over 5 minutes."
+
+      - alert: CodeGuardianScanFailures
+        expr: increase(codeguardian_scans_total{status="failed"}[15m]) > 0
+        labels: {severity: warning}
+        annotations:
+          summary: "A CodeGuardian scan failed"
+          description: "At least one scan failed in the last 15 minutes. Check the dashboard or Kibana (cg.level : ERROR)."
+
+      - alert: CodeGuardianSlowScans
+        expr: |
+          histogram_quantile(0.95, sum by (le, mode) (rate(codeguardian_scan_duration_seconds_bucket[30m]))) > 300
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "Slow scans (mode {{ $labels.mode }})"
+          description: "95% of {{ $labels.mode }} scans take longer than 5 minutes."

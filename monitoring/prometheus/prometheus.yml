@@ -1,0 +1,54 @@
+# Prometheus scrape config for the CodeGuardian AI stack (docker compose).
+# Every CodeGuardian service exposes GET /metrics on its container port 8000.
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    project: codeguardian-ai
+
+rule_files:
+  - /etc/prometheus/alert_rules.yml
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: [alertmanager:9093]
+
+scrape_configs:
+  - job_name: codeguardian
+    metrics_path: /metrics
+    static_configs:
+      - targets: [orchestrator:8000]
+        labels: {tier: orchestrator}
+      - targets: [scanner-agent:8000, validator-agent:8000, report-agent:8000,
+                  report-validator-agent:8000, pr-gate-agent:8000]
+        labels: {tier: agent}
+      - targets: [repo-mcp:8000, analysis-mcp:8000, github-mcp:8000]
+        labels: {tier: mcp}
+    relabel_configs:
+      # service label = container name without the port (e.g. scanner-agent)
+      - source_labels: [__address__]
+        regex: '([^:]+):\d+'
+        target_label: service
+        replacement: '$1'
+
+  # monitoring containers are watched too, so "ContainerDown" also covers them
+  - job_name: node
+    static_configs:
+      - targets: [node-exporter:9100]
+        labels: {service: node-exporter, tier: monitoring}
+
+  - job_name: grafana
+    static_configs:
+      - targets: [grafana:3000]
+        labels: {service: grafana, tier: monitoring}
+
+  - job_name: alertmanager
+    static_configs:
+      - targets: [alertmanager:9093]
+        labels: {service: alertmanager, tier: monitoring}
+
+  - job_name: prometheus
+    static_configs:
+      - targets: [localhost:9090]
+        labels: {service: prometheus, tier: monitoring}

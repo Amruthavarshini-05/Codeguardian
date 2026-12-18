@@ -1,0 +1,25 @@
+[project]
+name = "codeguardian-ai"
+version = "1.0.0"
+description = "Agentic AI code review, vulnerability scanning and PR security gate on Microsoft Azure"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py311"
+extend-exclude = ["evaluation/seeded_repo", "evaluation/pr_cases"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I", "UP", "S"]
+ignore = ["S101", "S603", "S607", "S404", "S104", "E731", "B008", "UP042"]
+
+[tool.ruff.lint.per-file-ignores]
+"docs/*" = ["E501", "B905"]
+"evaluation/build_ground_truth.py" = ["E501"]
+"mcp_servers/analysis_mcp/normalisers/base.py" = ["E501"]
+"tests/*" = ["S105", "S106", "S107"]

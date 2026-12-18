@@ -1,0 +1,30 @@
+// Phase 13 dashboard queries (Log Analytics / Application Insights workbook).
+// Services log JSON lines with msg == "metric" | "span"; Container Apps ship them to ContainerAppConsoleLogs_CL.
+let logs = ContainerAppConsoleLogs_CL | extend j = parse_json(Log_s);
+
+// Scans per day and average duration
+logs | where j.msg == "metric" and j.metric == "scan_duration_seconds"
+| summarize scans = count(), avg_duration_s = avg(todouble(j.value)) by bin(TimeGenerated, 1d), mode = tostring(j.mode)
+
+// Block rate (PR gate decisions)
+logs | where j.msg == "metric" and j.metric == "gate_decision"
+| summarize total = count(), blocked = countif(j.decision == "BLOCK") by bin(TimeGenerated, 1d)
+| extend block_rate = round(100.0 * blocked / total, 1)
+
+// Validator rejection rate
+logs | where j.msg == "metric" and j.metric in ("validator_rejections", "validated_findings")
+| summarize v = sum(todouble(j.value)) by metric = tostring(j.metric), bin(TimeGenerated, 1d)
+| evaluate pivot(metric, sum(v)) | extend rejection_rate = round(100.0 * validator_rejections / (validator_rejections + validated_findings), 1)
+
+// Token cost per scan
+logs | where j.msg == "metric" and j.metric == "llm_tokens"
+| summarize tokens = sum(toint(j.value)) by scan_id = tostring(j.scan_id), agent = tostring(j.agent)
+
+// Findings by severity (from completed reports)
+logs | where j.msg == "metric" and j.metric == "candidate_findings" | summarize candidates = sum(toint(j.value)) by bin(TimeGenerated, 1d)
+
+// A2A trace for one scan: every hop across services with one correlation id
+logs | where j.scan_id == "<scan-id>" and j.msg == "span" | project TimeGenerated, ContainerAppName_s, span = tostring(j.span), duration_ms = todouble(j.duration_ms) | order by TimeGenerated asc
+
+// Errors
+logs | where j.level == "ERROR" | project TimeGenerated, ContainerAppName_s, scan_id = tostring(j.scan_id), msg = tostring(j.msg)

@@ -1,0 +1,5 @@
+-r base.txt
+-r analysis.txt
+-r maf.txt
+pytest==9.1.1
+pre-commit==4.7.0

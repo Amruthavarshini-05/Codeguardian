@@ -1,0 +1,26 @@
+id,file,line,category,severity,cwe,description
+GT-01,app/db/users.py,16,vulnerability,critical,CWE-89,SQL injection via % formatting
+GT-02,app/db/users.py,24,vulnerability,critical,CWE-89,SQL injection via f-string in variable
+GT-03,app/db/orders.py,7,vulnerability,critical,CWE-89,SQL injection via concatenation
+GT-04,app/services/backup.py,7,vulnerability,critical,CWE-78,Command injection via os.system
+GT-05,app/services/backup.py,11,vulnerability,critical,CWE-78,Command injection via shell=True
+GT-06,app/config.py,5,vulnerability,critical,CWE-798,Hard-coded AWS access key
+GT-07,app/config.py,6,vulnerability,critical,CWE-798,Hard-coded database password
+GT-08,app/services/session.py,8,vulnerability,major,CWE-502,Insecure deserialisation
+GT-09,app/services/session.py,12,vulnerability,major,CWE-327,Weak password hashing
+GT-10,requirements.txt,3,vulnerability,major,CWE-1395,Vulnerable dependency
+GT-11,app/utils/helpers.py,6,bug,major,CWE-476,None dereference on dict.get
+GT-12,app/utils/helpers.py,11,bug,major,CWE-476,None dereference on re.search
+GT-13,app/utils/helpers.py,16,bug,major,CWE-193,Off-by-one loop
+GT-14,app/utils/helpers.py,22,bug,major,CWE-775,File handle leak
+GT-15,app/db/orders.py,14,bug,major,CWE-775,File handle leak
+GT-16,app/reporting/legacy.py,2,code_smell,info,CWE-1164,Unused import
+GT-17,app/reporting/legacy.py,7,code_smell,info,,Long function
+GT-18,app/reporting/legacy.py,70,code_smell,info,CWE-1064,Too many parameters
+GT-19,app/reporting/legacy.py,76,code_smell,info,CWE-1121,High complexity
+GT-20,app/reporting/legacy.py,108,code_smell,info,CWE-1124,Deep nesting
+GT-21,app/reporting/legacy.py,116,code_smell,info,CWE-561,Dead code
+GT-22,app/reporting/legacy.py,125,code_smell,info,CWE-1041,Duplicated code
+GT-23,app/reporting/legacy.py,134,code_smell,minor,CWE-390,Swallowed exception
+GT-24,app/reporting/legacy.py,139,code_smell,info,CWE-1108,Mutable global state
+GT-25,app/reporting/legacy.py,143,code_smell,info,,Poor naming

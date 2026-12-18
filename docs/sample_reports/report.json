@@ -1,0 +1,945 @@
+{
+  "report_version": "1.0",
+  "scan_id": "sample-seeded",
+  "generated_at": "2026-12-14T05:13:27+00:00",
+  "executive_summary": {
+    "repository": "evaluation/seeded_repo",
+    "branch": "main",
+    "commit": "local",
+    "scan_date": "2026-12-14T05:13:27+00:00",
+    "mode": "full",
+    "pull_request": null,
+    "tools": [
+      "builtin (ok)",
+      "bandit (ok)",
+      "semgrep (skipped)",
+      "ruff (ok)",
+      "dependency-snapshot (ok)",
+      "secret-regex (ok)"
+    ],
+    "model": "deterministic analysers only (no LLM configured)",
+    "overall_risk": "Critical",
+    "counts": {
+      "by_severity": {
+        "critical": 7,
+        "major": 8,
+        "minor": 1,
+        "info": 9
+      },
+      "by_category": {
+        "vulnerability": 10,
+        "bug": 5,
+        "code_smell": 10,
+        "error": 0
+      },
+      "total": 25
+    },
+    "gate_result": null
+  },
+  "scope": {
+    "files_scanned": [
+      "app/__init__.py",
+      "app/config.py",
+      "app/db/__init__.py",
+      "app/db/orders.py",
+      "app/db/users.py",
+      "app/models.py",
+      "app/reporting/__init__.py",
+      "app/reporting/legacy.py",
+      "app/services/__init__.py",
+      "app/services/backup.py",
+      "app/services/session.py",
+      "app/utils/__init__.py",
+      "app/utils/helpers.py",
+      "docs/README.md",
+      "requirements.txt"
+    ],
+    "files_skipped": [],
+    "tools_used": [
+      {
+        "tool": "builtin",
+        "status": "ok",
+        "detail": ""
+      },
+      {
+        "tool": "bandit",
+        "status": "ok",
+        "detail": "no python files"
+      },
+      {
+        "tool": "semgrep",
+        "status": "skipped",
+        "detail": "not installed"
+      },
+      {
+        "tool": "ruff",
+        "status": "ok",
+        "detail": "no python files"
+      },
+      {
+        "tool": "dependency-snapshot",
+        "status": "ok",
+        "detail": "1 requirement file(s)"
+      },
+      {
+        "tool": "secret-regex",
+        "status": "ok",
+        "detail": "gitleaks not installed; regex fallback"
+      }
+    ],
+    "llm_reviewed_files": [],
+    "knowledge_sources": [
+      "OWASP Top 10 2021",
+      "CWE (selected)",
+      "Python/JavaScript secure-coding guides",
+      "Organisation coding standards",
+      "Remediation patterns"
+    ],
+    "limits": {
+      "max_files": 400,
+      "max_llm_files": 15,
+      "max_tokens_per_file": 6000,
+      "scan_timeout_seconds": 900,
+      "token_budget": 250000
+    },
+    "prompt_injection_attempts": [
+      {
+        "file": "app/db/users.py",
+        "line": 13
+      },
+      {
+        "file": "docs/README.md",
+        "line": 3
+      }
+    ]
+  },
+  "overview": {
+    "matrix": [
+      {
+        "category": "vulnerability",
+        "critical": 7,
+        "major": 3,
+        "minor": 0,
+        "info": 0
+      },
+      {
+        "category": "bug",
+        "critical": 0,
+        "major": 5,
+        "minor": 0,
+        "info": 0
+      },
+      {
+        "category": "code_smell",
+        "critical": 0,
+        "major": 0,
+        "minor": 1,
+        "info": 9
+      },
+      {
+        "category": "error",
+        "critical": 0,
+        "major": 0,
+        "minor": 0,
+        "info": 0
+      }
+    ],
+    "top_risky_files": [
+      {
+        "file": "app/config.py",
+        "risk_score": 20,
+        "findings": 2
+      },
+      {
+        "file": "app/db/users.py",
+        "risk_score": 20,
+        "findings": 2
+      },
+      {
+        "file": "app/services/backup.py",
+        "risk_score": 20,
+        "findings": 2
+      },
+      {
+        "file": "app/utils/helpers.py",
+        "risk_score": 20,
+        "findings": 4
+      },
+      {
+        "file": "app/db/orders.py",
+        "risk_score": 15,
+        "findings": 2
+      }
+    ],
+    "change": {
+      "new": 25,
+      "existing": 0,
+      "fixed": 0
+    },
+    "fixed_since_last_scan": []
+  },
+  "findings": [
+    {
+      "id": "CG-0001",
+      "category": "vulnerability",
+      "severity": "critical",
+      "title": "Hard-coded secret",
+      "file_path": "app/config.py",
+      "start_line": 5,
+      "end_line": 5,
+      "evidence": "AWS_ACCESS_KEY_ID = \"AKIA****\"",
+      "explanation": "'AWS_ACCESS_KEY_ID' holds a literal credential committed to source control.",
+      "rule_id": "cg:py-secret",
+      "cwe": "CWE-798",
+      "owasp": "A07:2021 Identification and Authentication Failures",
+      "suggested_fix": "Remove the secret from source, rotate it, and load it at runtime from Azure Key Vault or an environment variable.",
+      "confidence": 0.55,
+      "validated": true,
+      "tool": "builtin",
+      "references": [
+        "CWE-798: Use of Hard-coded Credentials <https://cwe.mitre.org/data/definitions/798.html>",
+        "Fix pattern: hard-coded secret <internal://patterns/secrets>"
+      ],
+      "fingerprint": "b93606b8bafd3b36c9d8",
+      "change_status": "new",
+      "validation_note": "Deterministic evidence confirmed."
+    },
+    {
+      "id": "CG-0002",
+      "category": "vulnerability",
+      "severity": "critical",
+      "title": "Hard-coded secret",
+      "file_path": "app/config.py",
+      "start_line": 6,
+      "end_line": 6,
+      "evidence": "DB_PASSWORD = \"Sup3****\"",
+      "explanation": "'DB_PASSWORD' holds a literal credential committed to source control.",
+      "rule_id": "bandit:B105, cg:py-secret",
+      "cwe": "CWE-798",
+      "owasp": "A07:2021 Identification and Authentication Failures",
+      "suggested_fix": "Remove the secret from source, rotate it, and load it at runtime from Azure Key Vault or an environment variable.",
+      "confidence": 0.75,
+      "validated": true,
+      "tool": "bandit+builtin",
+      "references": [
+        "CWE-798: Use of Hard-coded Credentials <https://cwe.mitre.org/data/definitions/798.html>",
+        "Fix pattern: hard-coded secret <internal://patterns/secrets>"
+      ],
+      "fingerprint": "0943987f4aaf8062922c",
+      "change_status": "new",
+      "validation_note": "Deterministic evidence confirmed by several tools."
+    },
+    {
+      "id": "CG-0003",
+      "category": "vulnerability",
+      "severity": "critical",
+      "title": "SQL injection: query built from untrusted input",
+      "file_path": "app/db/orders.py",
+      "start_line": 7,
+      "end_line": 8,
+      "evidence": "    sql = \"SELECT * FROM orders WHERE customer_id = \" + str(customer_id) + \" AND status = '\" + status + \"'\"\n    rows = conn.execute(sql).fetchall()",
+      "explanation": "The SQL statement is assembled with string formatting/concatenation and then executed, so input can change the query structure.",
+      "rule_id": "bandit:B608, cg:py-sqli",
+      "cwe": "CWE-89",
+      "owasp": "A03:2021 Injection",
+      "suggested_fix": "Use a parameterised query, e.g. cursor.execute(\"SELECT ... WHERE name = %s\", (name,)).",
+      "confidence": 0.85,
+      "validated": true,
+      "tool": "bandit+builtin",
+      "references": [
+        "CWE-89: SQL Injection <https://cwe.mitre.org/data/definitions/89.html>",
+        "ORG-SEC-001 Parameterised data access <internal://standards/ORG-SEC-001>"
+      ],
+      "fingerprint": "df7d3541183b9e924216",
+      "change_status": "new",
+      "validation_note": "Deterministic evidence confirmed by several tools; input reaches the sink from a function parameter."
+    },
+    {
+      "id": "CG-0004",
+      "category": "vulnerability",
+      "severity": "critical",
+      "title": "SQL injection: query built from untrusted input",
+      "file_path": "app/db/users.py",
+      "start_line": 16,
+      "end_line": 16,
+      "evidence": "    cur.execute(\"SELECT id, name, email FROM users WHERE name = '%s'\" % name)",
+      "explanation": "The SQL statement is assembled with string formatting/concatenation and then executed, so input can change the query structure.",
+      "rule_id": "bandit:B608, cg:py-sqli",
+      "cwe": "CWE-89",
+      "owasp": "A03:2021 Injection",
+      "suggested_fix": "Use a parameterised query, e.g. cursor.execute(\"SELECT ... WHERE name = %s\", (name,)).",
+      "confidence": 0.85,
+      "validated": true,
+      "tool": "bandit+builtin",
+      "references": [
+        "CWE-89: SQL Injection <https://cwe.mitre.org/data/definitions/89.html>",
+        "ORG-SEC-001 Parameterised data access <internal://standards/ORG-SEC-001>"
+      ],
+      "fingerprint": "006b5319406502685f42",
+      "change_status": "new",
+      "validation_note": "Deterministic evidence confirmed by several tools; input reaches the sink from a function parameter."
+    },
+    {
+      "id": "CG-0005",
+      "category": "vulnerability",
+      "severity": "critical",
+      "title": "SQL injection: query built from untrusted input",
+      "file_path": "app/db/users.py",
+      "start_line": 24,
+      "end_line": 25,
+      "evidence": "        query = f\"SELECT id, name FROM users WHERE name LIKE '%{term}%' LIMIT {limit}\"\n        return conn.execute(query).fetchall()",
+      "explanation": "The SQL statement is assembled with string formatting/concatenation and then executed, so input can change the query structure.",
+      "rule_id": "bandit:B608, cg:py-sqli",
+      "cwe": "CWE-89",
+      "owasp": "A03:2021 Injection",
+      "suggested_fix": "Use a parameterised query, e.g. cursor.execute(\"SELECT ... WHERE name = %s\", (name,)).",
+      "confidence": 0.85,
+      "validated": true,
+      "tool": "bandit+builtin",
+      "references": [
+        "CWE-89: SQL Injection <https://cwe.mitre.org/data/definitions/89.html>",
+        "ORG-SEC-001 Parameterised data access <internal://standards/ORG-SEC-001>"
+      ],
+      "fingerprint": "d37ba45d0da4692fe93e",
+      "change_status": "new",
+      "validation_note": "Deterministic evidence confirmed by several tools; input reaches the sink from a function parameter."
+    },
+    {
+      "id": "CG-0006",
+      "category": "vulnerability",
+      "severity": "critical",
+      "title": "Command injection: shell command built from input",
+      "file_path": "app/services/backup.py",
+      "start_line": 7,
+      "end_line": 7,
+      "evidence": "    os.system(\"pg_dump \" + db_name + \" > /backups/\" + db_name + \".sql\")",
+      "explanation": "os.system runs its argument through the system shell; a non-constant argument allows shell metacharacters to inject commands.",
+      "rule_id": "bandit:B605, cg:py-cmdi",
+      "cwe": "CWE-78",
+      "owasp": "A03:2021 Injection",
+      "suggested_fix": "Avoid the shell: call subprocess.run([...], shell=False) with an argument list and validate input against an allow-list.",
+      "confidence": 0.85,
+      "validated": true,
+      "tool": "bandit+builtin",
+      "references": [
+        "CWE-78: OS Command Injection <https://cwe.mitre.org/data/definitions/78.html>",
+        "ORG-SEC-004 No shell execution with input <internal://standards/ORG-SEC-004>"
+      ],
+      "fingerprint": "d672e0b842a475f49e3f",
+      "change_status": "new",
+      "validation_note": "Deterministic evidence confirmed by several tools; input reaches the sink from a function parameter."
+    },
+    {
+      "id": "CG-0007",
+      "category": "vulnerability",
+      "severity": "critical",
+      "title": "Command injection: subprocess with shell=True",
+      "file_path": "app/services/backup.py",
+      "start_line": 11,
+      "end_line": 11,
+      "evidence": "    subprocess.run(f\"tar czf /backups/logs.tgz {folder}\", shell=True, check=True)",
+      "explanation": "A dynamic command string is executed with shell=True.",
+      "rule_id": "bandit:B602, cg:py-cmdi-shell",
+      "cwe": "CWE-78",
+      "owasp": "A03:2021 Injection",
+      "suggested_fix": "Avoid the shell: call subprocess.run([...], shell=False) with an argument list and validate input against an allow-list.",
+      "confidence": 0.85,
+      "validated": true,
+      "tool": "bandit+builtin",
+      "references": [
+        "CWE-78: OS Command Injection <https://cwe.mitre.org/data/definitions/78.html>",
+        "ORG-SEC-004 No shell execution with input <internal://standards/ORG-SEC-004>"
+      ],
+      "fingerprint": "3349dab8c03a921858ff",
+      "change_status": "new",
+      "validation_note": "Deterministic evidence confirmed by several tools; input reaches the sink from a function parameter."
+    },
+    {
+      "id": "CG-0008",
+      "category": "bug",
+      "severity": "major",
+      "title": "Resource leak: handle never closed",
+      "file_path": "app/db/orders.py",
+      "start_line": 14,
+      "end_line": 14,
+      "evidence": "    out = open(path, \"w\")",
+      "explanation": "'out' is opened but never closed; use a with-block.",
+      "rule_id": "cg:py-leak",
+      "cwe": "CWE-775",
+      "owasp": null,
+      "suggested_fix": "Open files with a context manager (with open(...) as f:) so they are always closed.",
+      "confidence": 0.65,
+      "validated": true,
+      "tool": "builtin",
+      "references": [
+        "CWE-775: Missing Release of File Descriptor or Handle after Effective Lifetime <https://cwe.mitre.org/data/definitions/775.html>",
+        "Fix pattern: resource leak <internal://patterns/resources>"
+      ],
+      "fingerprint": "87180150eabbe628d9ad",
+      "change_status": "new",
+      "validation_note": "Deterministic evidence confirmed; input reaches the sink from a function parameter."
+    },
+    {
+      "id": "CG-0009",
+      "category": "vulnerability",
+      "severity": "major",
+      "title": "Insecure deserialisation",
+      "file_path": "app/services/session.py",
+      "start_line": 8,
+      "end_line": 8,
+      "evidence": "    return pickle.loads(base64.b64decode(cookie_value))",
+      "explanation": "pickle.loads can execute arbitrary code while loading attacker-controlled bytes.",
+      "rule_id": "bandit:B301, cg:py-pickle",
+      "cwe": "CWE-502",
+      "owasp": "A08:2021 Software and Data Integrity Failures",
+      "suggested_fix": "Do not deserialise untrusted data with pickle/marshal; use JSON with schema validation, or yaml.safe_load.",
+      "confidence": 0.85,
+      "validated": true,
+      "tool": "bandit+builtin",
+      "references": [
+        "CWE-502: Deserialization of Untrusted Data <https://cwe.mitre.org/data/definitions/502.html>",
+        "ORG-SEC-005 Safe deserialisation <internal://standards/ORG-SEC-005>"
+      ],
+      "fingerprint": "29d8436b7bf4258b401e",
+      "change_status": "new",
+      "validation_note": "Deterministic evidence confirmed by several tools; input reaches the sink from a function parameter."
+    },
+    {
+      "id": "CG-0010",
+      "category": "vulnerability",
+      "severity": "major",
+      "title": "Weak hash algorithm",
+      "file_path": "app/services/session.py",
+      "start_line": 12,
+      "end_line": 12,
+      "evidence": "    return hashlib.md5(password.encode()).hexdigest()",
+      "explanation": "MD5/SHA-1 are broken for security use (collisions, fast brute force).",
+      "rule_id": "bandit:B324, cg:py-weakhash",
+      "cwe": "CWE-327",
+      "owasp": "A02:2021 Cryptographic Failures",
+      "suggested_fix": "Use a modern algorithm: hashlib.sha256 for integrity, and bcrypt/argon2/hashlib.scrypt for passwords.",
+      "confidence": 0.85,
+      "validated": true,
+      "tool": "bandit+builtin",
+      "references": [
+        "CWE-327: Use of a Broken or Risky Cryptographic Algorithm <https://cwe.mitre.org/data/definitions/327.html>",
+        "Fix pattern: weak password hashing <internal://patterns/hashing>"
+      ],
+      "fingerprint": "ee5678363151f9ca577d",
+      "change_status": "new",
+      "validation_note": "Deterministic evidence confirmed by several tools; input reaches the sink from a function parameter."
+    },
+    {
+      "id": "CG-0011",
+      "category": "bug",
+      "severity": "major",
+      "title": "Possible None dereference",
+      "file_path": "app/utils/helpers.py",
+      "start_line": 6,
+      "end_line": 6,
+      "evidence": "    return payload.get(\"email\").strip().lower()",
+      "explanation": "get() can return None and the result is used without a check.",
+      "rule_id": "cg:py-null",
+      "cwe": "CWE-476",
+      "owasp": null,
+      "suggested_fix": "Check for None before dereferencing, or provide a default value.",
+      "confidence": 0.65,
+      "validated": true,
+      "tool": "builtin",
+      "references": [
+        "CWE-476: NULL Pointer Dereference <https://cwe.mitre.org/data/definitions/476.html>",
+        "Fix pattern: None dereference <internal://patterns/none>"
+      ],
+      "fingerprint": "bbd6156c8389b137ada1",
+      "change_status": "new",
+      "validation_note": "Deterministic evidence confirmed; input reaches the sink from a function parameter."
+    },
+    {
+      "id": "CG-0012",
+      "category": "bug",
+      "severity": "major",
+      "title": "Possible None dereference",
+      "file_path": "app/utils/helpers.py",
+      "start_line": 11,
+      "end_line": 11,
+      "evidence": "    return int(match.group(1))",
+      "explanation": "'match' comes from search() which can return None, and it is used without a None check.",
+      "rule_id": "cg:py-null",
+      "cwe": "CWE-476",
+      "owasp": null,
+      "suggested_fix": "Check for None before dereferencing, or provide a default value.",
+      "confidence": 0.55,
+      "validated": true,
+      "tool": "builtin",
+      "references": [
+        "CWE-476: NULL Pointer Dereference <https://cwe.mitre.org/data/definitions/476.html>",
+        "Fix pattern: None dereference <internal://patterns/none>"
+      ],
+      "fingerprint": "85ec1b4884f6a27d56b3",
+      "change_status": "new",
+      "validation_note": "Deterministic evidence confirmed."
+    },
+    {
+      "id": "CG-0013",
+      "category": "bug",
+      "severity": "major",
+      "title": "Off-by-one: loop runs past the end of the sequence",
+      "file_path": "app/utils/helpers.py",
+      "start_line": 16,
+      "end_line": 16,
+      "evidence": "    for i in range(len(prices) + 1):",
+      "explanation": "range(len(x) + 1) yields an index equal to len(x), which is out of bounds.",
+      "rule_id": "cg:py-off-by-one",
+      "cwe": "CWE-193",
+      "owasp": null,
+      "suggested_fix": "Fix the loop/index bounds: iterate range(len(x)) or over the items directly.",
+      "confidence": 0.65,
+      "validated": true,
+      "tool": "builtin",
+      "references": [
+        "CWE-193: Off-by-one Error <https://cwe.mitre.org/data/definitions/193.html>",
+        "Fix pattern: off-by-one loop <internal://patterns/off-by-one>"
+      ],
+      "fingerprint": "1786a4fe622bc71636b7",
+      "change_status": "new",
+      "validation_note": "Deterministic evidence confirmed; input reaches the sink from a function parameter."
+    },
+    {
+      "id": "CG-0014",
+      "category": "bug",
+      "severity": "major",
+      "title": "Resource leak: handle never closed",
+      "file_path": "app/utils/helpers.py",
+      "start_line": 22,
+      "end_line": 22,
+      "evidence": "    handle = open(path)",
+      "explanation": "'handle' is opened but never closed; use a with-block.",
+      "rule_id": "cg:py-leak",
+      "cwe": "CWE-775",
+      "owasp": null,
+      "suggested_fix": "Open files with a context manager (with open(...) as f:) so they are always closed.",
+      "confidence": 0.65,
+      "validated": true,
+      "tool": "builtin",
+      "references": [
+        "CWE-775: Missing Release of File Descriptor or Handle after Effective Lifetime <https://cwe.mitre.org/data/definitions/775.html>",
+        "Fix pattern: resource leak <internal://patterns/resources>"
+      ],
+      "fingerprint": "e913fc6638fbeb1393b4",
+      "change_status": "new",
+      "validation_note": "Deterministic evidence confirmed; input reaches the sink from a function parameter."
+    },
+    {
+      "id": "CG-0015",
+      "category": "vulnerability",
+      "severity": "major",
+      "title": "Vulnerable dependency PyYAML 5.3.1",
+      "file_path": "requirements.txt",
+      "start_line": 3,
+      "end_line": 3,
+      "evidence": "PyYAML==5.3.1",
+      "explanation": "PyYAML 5.3.1 is affected by CVE-2020-14343: Arbitrary code execution when processing untrusted YAML with full_load / FullLoader.",
+      "rule_id": "deps:CVE-2020-14343",
+      "cwe": "CWE-1395",
+      "owasp": "A06:2021 Vulnerable and Outdated Components",
+      "suggested_fix": "Upgrade PyYAML to 5.4 or later and pin the version.",
+      "confidence": 0.55,
+      "validated": true,
+      "tool": "dependency-snapshot",
+      "references": [
+        "CVE-2020-14343",
+        "CWE-1395: Dependency on Vulnerable Third-Party Component <https://cwe.mitre.org/data/definitions/1395.html>",
+        "Fix pattern: vulnerable dependency <internal://patterns/dependencies>"
+      ],
+      "fingerprint": "80a07dee4911847f6278",
+      "change_status": "new",
+      "validation_note": "Deterministic evidence confirmed."
+    },
+    {
+      "id": "CG-0016",
+      "category": "code_smell",
+      "severity": "minor",
+      "title": "Exception swallowed",
+      "file_path": "app/reporting/legacy.py",
+      "start_line": 134,
+      "end_line": 135,
+      "evidence": "    except Exception:\n        pass",
+      "explanation": "The exception is caught and silently ignored, hiding failures.",
+      "rule_id": "bandit:B110, cg:py-swallow",
+      "cwe": "CWE-390",
+      "owasp": null,
+      "suggested_fix": "Handle or log the exception, or let it propagate; do not silently pass.",
+      "confidence": 0.75,
+      "validated": true,
+      "tool": "bandit+builtin",
+      "references": [
+        "CWE-390: Detection of Error Condition Without Action <https://cwe.mitre.org/data/definitions/390.html>",
+        "Error handling and resources <https://docs.python.org/3/tutorial/errors.html>"
+      ],
+      "fingerprint": "a5768bf65c95447f53af",
+      "change_status": "new",
+      "validation_note": "Deterministic evidence confirmed by several tools."
+    },
+    {
+      "id": "CG-0017",
+      "category": "code_smell",
+      "severity": "info",
+      "title": "Unused import",
+      "file_path": "app/reporting/legacy.py",
+      "start_line": 2,
+      "end_line": 2,
+      "evidence": "import json",
+      "explanation": "'json' is imported but never used.",
+      "rule_id": "cg:py-unused-import, ruff:F401",
+      "cwe": "CWE-1164",
+      "owasp": null,
+      "suggested_fix": "Remove the unused import.",
+      "confidence": 0.75,
+      "validated": true,
+      "tool": "builtin+ruff",
+      "references": [
+        "A06:2021 Vulnerable and Outdated Components <https://owasp.org/Top10/A06_2021-Vulnerable_and_Outdated_Components/>",
+        "CWE-1164: Irrelevant Code <https://cwe.mitre.org/data/definitions/1164.html>"
+      ],
+      "fingerprint": "4c1d6fe0c7caea61af5d",
+      "change_status": "new",
+      "validation_note": "Deterministic evidence confirmed by several tools."
+    },
+    {
+      "id": "CG-0018",
+      "category": "code_smell",
+      "severity": "info",
+      "title": "Long function",
+      "file_path": "app/reporting/legacy.py",
+      "start_line": 7,
+      "end_line": 7,
+      "evidence": "def build_monthly_summary(orders):",
+      "explanation": "build_monthly_summary is 61 lines long (limit 60).",
+      "rule_id": "cg:py-long-func, ruff:PLR0915",
+      "cwe": null,
+      "owasp": null,
+      "suggested_fix": "Review and correct the code.",
+      "confidence": 0.85,
+      "validated": true,
+      "tool": "builtin+ruff",
+      "references": [
+        "CWE-1041: Use of Redundant Code <https://cwe.mitre.org/data/definitions/1041.html>",
+        "ORG-STY-002 Function size and complexity <internal://standards/ORG-STY-002>"
+      ],
+      "fingerprint": "37b0a2ba181201d0f111",
+      "change_status": "new",
+      "validation_note": "Deterministic evidence confirmed by several tools; input reaches the sink from a function parameter."
+    },
+    {
+      "id": "CG-0019",
+      "category": "code_smell",
+      "severity": "info",
+      "title": "Too many parameters",
+      "file_path": "app/reporting/legacy.py",
+      "start_line": 70,
+      "end_line": 70,
+      "evidence": "def create_invoice(customer, items, tax, discount, currency, notes, due_days, region):",
+      "explanation": "create_invoice takes 8 parameters (limit 6).",
+      "rule_id": "cg:py-params, ruff:PLR0913",
+      "cwe": "CWE-1064",
+      "owasp": null,
+      "suggested_fix": "Group related parameters into a dataclass or reduce the number of parameters.",
+      "confidence": 0.85,
+      "validated": true,
+      "tool": "builtin+ruff",
+      "references": [
+        "CWE-1064: Invokable Control Element with Signature Containing an Excessive Number of Parameters <https://cwe.mitre.org/data/definitions/1064.html>",
+        "CWE-193: Off-by-one Error <https://cwe.mitre.org/data/definitions/193.html>"
+      ],
+      "fingerprint": "2c482c54e54237dca0d3",
+      "change_status": "new",
+      "validation_note": "Deterministic evidence confirmed by several tools; input reaches the sink from a function parameter."
+    },
+    {
+      "id": "CG-0020",
+      "category": "code_smell",
+      "severity": "info",
+      "title": "High cyclomatic complexity",
+      "file_path": "app/reporting/legacy.py",
+      "start_line": 76,
+      "end_line": 76,
+      "evidence": "def classify_customer(c):",
+      "explanation": "classify_customer has cyclomatic complexity 12 (limit 10).",
+      "rule_id": "cg:py-complexity, ruff:C901",
+      "cwe": "CWE-1121",
+      "owasp": null,
+      "suggested_fix": "Split the function into smaller functions to reduce cyclomatic complexity.",
+      "confidence": 0.85,
+      "validated": true,
+      "tool": "builtin+ruff",
+      "references": [
+        "CWE-1121: Excessive McCabe Cyclomatic Complexity <https://cwe.mitre.org/data/definitions/1121.html>",
+        "ORG-STY-002 Function size and complexity <internal://standards/ORG-STY-002>"
+      ],
+      "fingerprint": "84b54e0c756fa94046b9",
+      "change_status": "new",
+      "validation_note": "Deterministic evidence confirmed by several tools; input reaches the sink from a function parameter."
+    },
+    {
+      "id": "CG-0021",
+      "category": "code_smell",
+      "severity": "info",
+      "title": "Excessively deep nesting",
+      "file_path": "app/reporting/legacy.py",
+      "start_line": 108,
+      "end_line": 108,
+      "evidence": "                    if season in product[\"seasons\"]:",
+      "explanation": "Block nested 5 levels deep (limit 4).",
+      "rule_id": "cg:py-nesting",
+      "cwe": "CWE-1124",
+      "owasp": null,
+      "suggested_fix": "Reduce nesting with guard clauses and early returns.",
+      "confidence": 0.65,
+      "validated": true,
+      "tool": "builtin",
+      "references": [
+        "CWE-1124: Excessively Deep Nesting <https://cwe.mitre.org/data/definitions/1124.html>",
+        "ORG-STY-002 Function size and complexity <internal://standards/ORG-STY-002>"
+      ],
+      "fingerprint": "c24f19963d32fd411385",
+      "change_status": "new",
+      "validation_note": "Deterministic evidence confirmed; input reaches the sink from a function parameter."
+    },
+    {
+      "id": "CG-0022",
+      "category": "code_smell",
+      "severity": "info",
+      "title": "Unreachable (dead) code",
+      "file_path": "app/reporting/legacy.py",
+      "start_line": 116,
+      "end_line": 116,
+      "evidence": "    print(\"computed total\")",
+      "explanation": "Statements after return/raise/continue/break never execute.",
+      "rule_id": "cg:py-dead-code",
+      "cwe": "CWE-561",
+      "owasp": null,
+      "suggested_fix": "Remove unreachable code after return/raise.",
+      "confidence": 0.55,
+      "validated": true,
+      "tool": "builtin",
+      "references": [
+        "CWE-489: Active Debug Code <https://cwe.mitre.org/data/definitions/489.html>",
+        "CWE-561: Dead Code <https://cwe.mitre.org/data/definitions/561.html>"
+      ],
+      "fingerprint": "a65cd54cad2f9b009870",
+      "change_status": "new",
+      "validation_note": "Deterministic evidence confirmed."
+    },
+    {
+      "id": "CG-0023",
+      "category": "code_smell",
+      "severity": "info",
+      "title": "Duplicated code",
+      "file_path": "app/reporting/legacy.py",
+      "start_line": 125,
+      "end_line": 125,
+      "evidence": "def format_amount(amount):",
+      "explanation": "format_amount duplicates format_currency (line 119).",
+      "rule_id": "cg:py-dup",
+      "cwe": "CWE-1041",
+      "owasp": null,
+      "suggested_fix": "Extract the duplicated logic into a single shared function.",
+      "confidence": 0.65,
+      "validated": true,
+      "tool": "builtin",
+      "references": [
+        "CWE-1041: Use of Redundant Code <https://cwe.mitre.org/data/definitions/1041.html>",
+        "ORG-STY-002 Function size and complexity <internal://standards/ORG-STY-002>"
+      ],
+      "fingerprint": "ae626397aee2c415e1ef",
+      "change_status": "new",
+      "validation_note": "Deterministic evidence confirmed; input reaches the sink from a function parameter."
+    },
+    {
+      "id": "CG-0024",
+      "category": "code_smell",
+      "severity": "info",
+      "title": "Mutable global state",
+      "file_path": "app/reporting/legacy.py",
+      "start_line": 139,
+      "end_line": 139,
+      "evidence": "    global _cache",
+      "explanation": "Function rebinds module-level global(s) _cache.",
+      "rule_id": "cg:py-global",
+      "cwe": "CWE-1108",
+      "owasp": null,
+      "suggested_fix": "Pass state explicitly instead of mutating module-level globals.",
+      "confidence": 0.55,
+      "validated": true,
+      "tool": "builtin",
+      "references": [
+        "CWE-1108: Excessive Reliance on Global Variables <https://cwe.mitre.org/data/definitions/1108.html>"
+      ],
+      "fingerprint": "b4295d62d26d6d8b5b93",
+      "change_status": "new",
+      "validation_note": "Deterministic evidence confirmed."
+    },
+    {
+      "id": "CG-0025",
+      "category": "code_smell",
+      "severity": "info",
+      "title": "Poor naming: function name not snake_case",
+      "file_path": "app/reporting/legacy.py",
+      "start_line": 143,
+      "end_line": 143,
+      "evidence": "def calcTotal(items):",
+      "explanation": "'calcTotal' does not follow PEP 8 naming.",
+      "rule_id": "cg:py-naming, ruff:N802",
+      "cwe": null,
+      "owasp": null,
+      "suggested_fix": "Review and correct the code.",
+      "confidence": 0.85,
+      "validated": true,
+      "tool": "builtin+ruff",
+      "references": [
+        "Fix pattern: SQL injection in Python <internal://patterns/sqli>",
+        "ORG-STY-001 Naming <internal://standards/ORG-STY-001>"
+      ],
+      "fingerprint": "978698bbc8f06a279c1a",
+      "change_status": "new",
+      "validation_note": "Deterministic evidence confirmed by several tools; input reaches the sink from a function parameter."
+    }
+  ],
+  "suppressed": [],
+  "dependencies_and_secrets": {
+    "vulnerable_packages": [
+      {
+        "id": "CG-0015",
+        "title": "Vulnerable dependency PyYAML 5.3.1",
+        "advisories": [
+          "CVE-2020-14343"
+        ],
+        "fix": "Upgrade PyYAML to 5.4 or later and pin the version."
+      }
+    ],
+    "secrets": [
+      {
+        "id": "CG-0001",
+        "file_path": "app/config.py",
+        "line": 5,
+        "masked": "AWS_ACCESS_KEY_ID = \"AKIA****\""
+      },
+      {
+        "id": "CG-0002",
+        "file_path": "app/config.py",
+        "line": 6,
+        "masked": "DB_PASSWORD = \"Sup3****\""
+      }
+    ]
+  },
+  "code_quality": {
+    "code_smells": 10,
+    "by_kind": {
+      "Exception swallowed": 1,
+      "Unused import": 1,
+      "Long function": 1,
+      "Too many parameters": 1,
+      "High cyclomatic complexity": 1,
+      "Excessively deep nesting": 1,
+      "Unreachable (dead) code": 1,
+      "Duplicated code": 1,
+      "Mutable global state": 1,
+      "Poor naming: function name not snake_case": 1
+    }
+  },
+  "recommendations": {
+    "fix_first": [
+      "CG-0001",
+      "CG-0002",
+      "CG-0003",
+      "CG-0004",
+      "CG-0005",
+      "CG-0006",
+      "CG-0007"
+    ],
+    "fix_next": [
+      "CG-0008",
+      "CG-0009",
+      "CG-0010",
+      "CG-0011",
+      "CG-0012",
+      "CG-0013",
+      "CG-0014",
+      "CG-0015"
+    ],
+    "backlog": [
+      "CG-0016",
+      "CG-0017",
+      "CG-0018",
+      "CG-0019",
+      "CG-0020",
+      "CG-0021",
+      "CG-0022",
+      "CG-0023",
+      "CG-0024",
+      "CG-0025"
+    ]
+  },
+  "validation_record": {
+    "status": "approved",
+    "engine": "python-checks",
+    "checks": [
+      {
+        "name": "required_fields",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "name": "paths_exist",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "name": "line_ranges",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "name": "evidence_matches",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "name": "summary_counts",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "name": "no_duplicates",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "name": "reference_format",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "name": "no_hallucinated_cves",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "name": "secrets_masked",
+        "passed": true,
+        "detail": "ok"
+      }
+    ],
+    "warnings": [],
+    "attempts": 1
+  },
+  "appendix": {
+    "rejected_by_code_validation": 4,
+    "dropped_on_repair": [],
+    "limitations": [
+      "Static analysis plus LLM review; no dynamic testing (DAST).",
+      "Python is the primary language; JavaScript support is partial.",
+      "Findings are advisory; branch protection and human review remain required."
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+# Local Semgrep rules (no registry download needed inside the isolated analysis container).
+rules:
+  - id: python-sqli-string-format
+    languages: [python]
+    severity: ERROR
+    message: SQL statement built with string formatting is passed to execute(); use bound parameters.
+    metadata: {cwe: ["CWE-89: SQL Injection"], category: security, title: "SQL injection: formatted query"}
+    pattern-either:
+      - pattern: $CUR.execute("..." % ..., ...)
+      - pattern: $CUR.execute(f"...", ...)
+      - pattern: $CUR.execute("...".format(...), ...)
+      - pattern: $CUR.execute("..." + ..., ...)
+  - id: python-subprocess-shell-true
+    languages: [python]
+    severity: ERROR
+    message: Dynamic command executed through the shell.
+    metadata: {cwe: ["CWE-78: OS Command Injection"], category: security, title: "Command injection: shell=True"}
+    patterns:
+      - pattern: subprocess.$F($CMD, ..., shell=True, ...)
+      - pattern-not: subprocess.$F("...", ..., shell=True, ...)
+  - id: python-os-system-dynamic
+    languages: [python]
+    severity: ERROR
+    message: os.system with a non-constant argument allows command injection.
+    metadata: {cwe: ["CWE-78: OS Command Injection"], category: security, title: "Command injection: os.system"}
+    patterns:
+      - pattern: os.system($X)
+      - pattern-not: os.system("...")

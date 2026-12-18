@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodeGuardian AI report - evaluation/seeded_repo</title>
+<style>
+  :root { --ink:#1c2430; --muted:#5b6675; --line:#e3e7ee; --bg:#f6f8fb; --accent:#1f4e8c;
+          --critical:#b42318; --major:#c4540c; --minor:#a37a00; --info:#3b6e9e; --ok:#1e7b46; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 14px/1.55 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:#132a4a; color:#fff; padding:28px 40px; }
+  header h1 { margin:0 0 4px; font-size:22px; letter-spacing:.2px; }
+  header p { margin:0; color:#c9d6ea; }
+  main { max-width:1120px; margin:0 auto; padding:24px 40px 60px; }
+  section { background:#fff; border:1px solid var(--line); border-radius:10px; padding:20px 24px; margin:18px 0; }
+  h2 { font-size:17px; margin:0 0 14px; color:var(--accent); }
+  h3 { font-size:15px; margin:0; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:7px 9px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:#f1f4f9; font-weight:600; color:var(--muted); }
+  td.num, th.num { text-align:right; font-variant-numeric: tabular-nums; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; }
+  .kpi { border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
+  .kpi .v { font-size:24px; font-weight:700; }
+  .kpi .l { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.4px; }
+  .sev { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; font-weight:600; color:#fff; }
+  .sev.critical { background:var(--critical); } .sev.major { background:var(--major); }
+  .sev.minor { background:var(--minor); } .sev.info { background:var(--info); }
+  .risk-Critical { color:var(--critical); } .risk-High { color:var(--major); } .risk-Medium { color:var(--minor); } .risk-Low { color:var(--ok); }
+  .finding { border:1px solid var(--line); border-left:5px solid var(--info); border-radius:8px; padding:14px 16px; margin:12px 0; }
+  .finding.critical { border-left-color:var(--critical); } .finding.major { border-left-color:var(--major); }
+  .finding.minor { border-left-color:var(--minor); }
+  .meta { color:var(--muted); font-size:12.5px; margin:4px 0 8px; }
+  pre { background:#0f1a2b; color:#e6edf7; padding:10px 12px; border-radius:6px; overflow:auto; font-size:12.5px; margin:6px 0; }
+  .label { font-weight:600; font-size:12.5px; color:var(--muted); margin-top:8px; }
+  .tag { display:inline-block; border:1px solid var(--line); border-radius:4px; padding:0 6px; font-size:11.5px; margin-right:4px; color:var(--muted); }
+  .gate-BLOCK { color:var(--critical); font-weight:700; } .gate-APPROVE { color:var(--ok); font-weight:700; }
+  .ok { color:var(--ok); } .bad { color:var(--critical); }
+  footer { text-align:center; color:var(--muted); font-size:12px; padding:20px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>CodeGuardian AI &middot; Code review and security report</h1>
+  <p>evaluation/seeded_repo &middot; main @ local &middot; FULL scan &middot; 2026-12-14T05:13:27+00:00</p>
+</header>
+<main>
+
+<section id="summary">
+  <h2>1. Executive summary</h2>
+  <div class="kpis">
+    <div class="kpi"><div class="v risk-Critical">Critical</div><div class="l">Overall risk</div></div>
+    <div class="kpi"><div class="v">25</div><div class="l">Findings</div></div>
+    
+    <div class="kpi"><div class="v">7</div><div class="l">critical</div></div>
+    
+    <div class="kpi"><div class="v">8</div><div class="l">major</div></div>
+    
+    <div class="kpi"><div class="v">1</div><div class="l">minor</div></div>
+    
+    <div class="kpi"><div class="v">9</div><div class="l">info</div></div>
+    
+    
+  </div>
+  <table style="margin-top:14px">
+    <tr><th>Scan id</th><td>sample-seeded</td><th>Model</th><td>deterministic analysers only (no LLM configured)</td></tr>
+    <tr><th>Tools</th><td colspan="3">builtin (ok), bandit (ok), semgrep (skipped), ruff (ok), dependency-snapshot (ok), secret-regex (ok)</td></tr>
+    
+  </table>
+</section>
+
+<section id="scope">
+  <h2>2. Scope and method</h2>
+  <p>15 files scanned, 0 skipped. LLM-reviewed files: 0.
+     Knowledge sources: OWASP Top 10 2021; CWE (selected); Python/JavaScript secure-coding guides; Organisation coding standards; Remediation patterns.</p>
+  <p class="meta">Limits: <span class="tag">max_files=400</span><span class="tag">max_llm_files=15</span><span class="tag">max_tokens_per_file=6000</span><span class="tag">scan_timeout_seconds=900</span><span class="tag">token_budget=250000</span></p>
+  
+  
+  <p class="bad">Prompt-injection text detected in 2 place(s); it was treated as data and ignored:
+    <span class="tag">app/db/users.py:13</span><span class="tag">docs/README.md:3</span></p>
+  
+</section>
+
+<section id="overview">
+  <h2>3. Findings overview</h2>
+  <table>
+    <tr><th>Category</th><th class="num">critical</th><th class="num">major</th><th class="num">minor</th><th class="num">info</th></tr>
+    <tr><td>vulnerability</td><td class="num">7</td><td class="num">3</td><td class="num">0</td><td class="num">0</td></tr><tr><td>bug</td><td class="num">0</td><td class="num">5</td><td class="num">0</td><td class="num">0</td></tr><tr><td>code_smell</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">9</td></tr><tr><td>error</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+  </table>
+  <h3 style="margin-top:16px">Top risky files</h3>
+  <table><tr><th>File</th><th class="num">Risk score</th><th class="num">Findings</th></tr>
+  <tr><td>app/config.py</td><td class="num">20</td><td class="num">2</td></tr><tr><td>app/db/users.py</td><td class="num">20</td><td class="num">2</td></tr><tr><td>app/services/backup.py</td><td class="num">20</td><td class="num">2</td></tr><tr><td>app/utils/helpers.py</td><td class="num">20</td><td class="num">4</td></tr><tr><td>app/db/orders.py</td><td class="num">15</td><td class="num">2</td></tr></table>
+  <p class="meta">Change since last scan: 25 new, 0 existing, 0 fixed.</p>
+</section>
+
+<section id="findings">
+  <h2>4. Detailed findings</h2>
+  
+  <div class="finding critical" id="CG-0001">
+    <h3>CG-0001: Hard-coded secret</h3>
+    <div class="meta"><span class="sev critical">critical</span> &nbsp;vulnerability &middot; confidence 0.55
+      &middot; <b>app/config.py</b> lines 5&ndash;5 &middot; new
+      &middot; CWE-798 &middot; OWASP A07:2021 Identification and Authentication Failures</div>
+    <div class="label">Evidence</div><pre>AWS_ACCESS_KEY_ID = &#34;AKIA****&#34;</pre>
+    <div class="label">Explanation</div><div>&#39;AWS_ACCESS_KEY_ID&#39; holds a literal credential committed to source control.</div>
+    <div class="label">Suggested fix</div><div>Remove the secret from source, rotate it, and load it at runtime from Azure Key Vault or an environment variable.</div>
+    <div class="label">Validation</div><div class="meta">Deterministic evidence confirmed.</div>
+    <div class="meta">Detected by: builtin (cg:py-secret)</div>
+    <div class="meta">Sources: <span class="tag">CWE-798: Use of Hard-coded Credentials &lt;https://cwe.mitre.org/data/definitions/798.html&gt;</span><span class="tag">Fix pattern: hard-coded secret &lt;internal://patterns/secrets&gt;</span></div>
+  </div>
+  
+  <div class="finding critical" id="CG-0002">
+    <h3>CG-0002: Hard-coded secret</h3>
+    <div class="meta"><span class="sev critical">critical</span> &nbsp;vulnerability &middot; confidence 0.75
+      &middot; <b>app/config.py</b> lines 6&ndash;6 &middot; new
+      &middot; CWE-798 &middot; OWASP A07:2021 Identification and Authentication Failures</div>
+    <div class="label">Evidence</div><pre>DB_PASSWORD = &#34;Sup3****&#34;</pre>
+    <div class="label">Explanation</div><div>&#39;DB_PASSWORD&#39; holds a literal credential committed to source control.</div>
+    <div class="label">Suggested fix</div><div>Remove the secret from source, rotate it, and load it at runtime from Azure Key Vault or an environment variable.</div>
+    <div class="label">Validation</div><div class="meta">Deterministic evidence confirmed by several tools.</div>
+    <div class="meta">Detected by: bandit+builtin (bandit:B105, cg:py-secret)</div>
+    <div class="meta">Sources: <span class="tag">CWE-798: Use of Hard-coded Credentials &lt;https://cwe.mitre.org/data/definitions/798.html&gt;</span><span class="tag">Fix pattern: hard-coded secret &lt;internal://patterns/secrets&gt;</span></div>
+  </div>
+  
+  <div class="finding critical" id="CG-0003">
+    <h3>CG-0003: SQL injection: query built from untrusted input</h3>
+    <div class="meta"><span class="sev critical">critical</span> &nbsp;vulnerability &middot; confidence 0.85
+      &middot; <b>app/db/orders.py</b> lines 7&ndash;8 &middot; new
+      &middot; CWE-89 &middot; OWASP A03:2021 Injection</div>
+    <div class="label">Evidence</div><pre>    sql = &#34;SELECT * FROM orders WHERE customer_id = &#34; + str(customer_id) + &#34; AND status = &#39;&#34; + status + &#34;&#39;&#34;
+    rows = conn.execute(sql).fetchall()</pre>
+    <div class="label">Explanation</div><div>The SQL statement is assembled with string formatting/concatenation and then executed, so input can change the query structure.</div>
+    <div class="label">Suggested fix</div><div>Use a parameterised query, e.g. cursor.execute(&#34;SELECT ... WHERE name = %s&#34;, (name,)).</div>
+    <div class="label">Validation</div><div class="meta">Deterministic evidence confirmed by several tools; input reaches the sink from a function parameter.</div>
+    <div class="meta">Detected by: bandit+builtin (bandit:B608, cg:py-sqli)</div>
+    <div class="meta">Sources: <span class="tag">CWE-89: SQL Injection &lt;https://cwe.mitre.org/data/definitions/89.html&gt;</span><span class="tag">ORG-SEC-001 Parameterised data access &lt;internal://standards/ORG-SEC-001&gt;</span></div>
+  </div>
+  
+  <div class="finding critical" id="CG-0004">
+    <h3>CG-0004: SQL injection: query built from untrusted input</h3>
+    <div class="meta"><span class="sev critical">critical</span> &nbsp;vulnerability &middot; confidence 0.85
+      &middot; <b>app/db/users.py</b> lines 16&ndash;16 &middot; new
+      &middot; CWE-89 &middot; OWASP A03:2021 Injection</div>
+    <div class="label">Evidence</div><pre>    cur.execute(&#34;SELECT id, name, email FROM users WHERE name = &#39;%s&#39;&#34; % name)</pre>
+    <div class="label">Explanation</div><div>The SQL statement is assembled with string formatting/concatenation and then executed, so input can change the query structure.</div>
+    <div class="label">Suggested fix</div><div>Use a parameterised query, e.g. cursor.execute(&#34;SELECT ... WHERE name = %s&#34;, (name,)).</div>
+    <div class="label">Validation</div><div class="meta">Deterministic evidence confirmed by several tools; input reaches the sink from a function parameter.</div>
+    <div class="meta">Detected by: bandit+builtin (bandit:B608, cg:py-sqli)</div>
+    <div class="meta">Sources: <span class="tag">CWE-89: SQL Injection &lt;https://cwe.mitre.org/data/definitions/89.html&gt;</span><span class="tag">ORG-SEC-001 Parameterised data access &lt;internal://standards/ORG-SEC-001&gt;</span></div>
+  </div>
+  
+  <div class="finding critical" id="CG-0005">
+    <h3>CG-0005: SQL injection: query built from untrusted input</h3>
+    <div class="meta"><span class="sev critical">critical</span> &nbsp;vulnerability &middot; confidence 0.85
+      &middot; <b>app/db/users.py</b> lines 24&ndash;25 &middot; new
+      &middot; CWE-89 &middot; OWASP A03:2021 Injection</div>
+    <div class="label">Evidence</div><pre>        query = f&#34;SELECT id, name FROM users WHERE name LIKE &#39;%{term}%&#39; LIMIT {limit}&#34;
+        return conn.execute(query).fetchall()</pre>
+    <div class="label">Explanation</div><div>The SQL statement is assembled with string formatting/concatenation and then executed, so input can change the query structure.</div>
+    <div class="label">Suggested fix</div><div>Use a parameterised query, e.g. cursor.execute(&#34;SELECT ... WHERE name = %s&#34;, (name,)).</div>
+    <div class="label">Validation</div><div class="meta">Deterministic evidence confirmed by several tools; input reaches the sink from a function parameter.</div>
+    <div class="meta">Detected by: bandit+builtin (bandit:B608, cg:py-sqli)</div>
+    <div class="meta">Sources: <span class="tag">CWE-89: SQL Injection &lt;https://cwe.mitre.org/data/definitions/89.html&gt;</span><span class="tag">ORG-SEC-001 Parameterised data access &lt;internal://standards/ORG-SEC-001&gt;</span></div>
+  </div>
+  
+  <div class="finding critical" id="CG-0006">
+    <h3>CG-0006: Command injection: shell command built from input</h3>
+    <div class="meta"><span class="sev critical">critical</span> &nbsp;vulnerability &middot; confidence 0.85
+      &middot; <b>app/services/backup.py</b> lines 7&ndash;7 &middot; new
+      &middot; CWE-78 &middot; OWASP A03:2021 Injection</div>
+    <div class="label">Evidence</div><pre>    os.system(&#34;pg_dump &#34; + db_name + &#34; &gt; /backups/&#34; + db_name + &#34;.sql&#34;)</pre>
+    <div class="label">Explanation</div><div>os.system runs its argument through the system shell; a non-constant argument allows shell metacharacters to inject commands.</div>
+    <div class="label">Suggested fix</div><div>Avoid the shell: call subprocess.run([...], shell=False) with an argument list and validate input against an allow-list.</div>
+    <div class="label">Validation</div><div class="meta">Deterministic evidence confirmed by several tools; input reaches the sink from a function parameter.</div>
+    <div class="meta">Detected by: bandit+builtin (bandit:B605, cg:py-cmdi)</div>
+    <div class="meta">Sources: <span class="tag">CWE-78: OS Command Injection &lt;https://cwe.mitre.org/data/definitions/78.html&gt;</span><span class="tag">ORG-SEC-004 No shell execution with input &lt;internal://standards/ORG-SEC-004&gt;</span></div>
+  </div>
+  
+  <div class="finding critical" id="CG-0007">
+    <h3>CG-0007: Command injection: subprocess with shell=True</h3>
+    <div class="meta"><span class="sev critical">critical</span> &nbsp;vulnerability &middot; confidence 0.85
+      &middot; <b>app/services/backup.py</b> lines 11&ndash;11 &middot; new
+      &middot; CWE-78 &middot; OWASP A03:2021 Injection</div>
+    <div class="label">Evidence</div><pre>    subprocess.run(f&#34;tar czf /backups/logs.tgz {folder}&#34;, shell=True, check=True)</pre>
+    <div class="label">Explanation</div><div>A dynamic command string is executed with shell=True.</div>
+    <div class="label">Suggested fix</div><div>Avoid the shell: call subprocess.run([...], shell=False) with an argument list and validate input against an allow-list.</div>
+    <div class="label">Validation</div><div class="meta">Deterministic evidence confirmed by several tools; input reaches the sink from a function parameter.</div>
+    <div class="meta">Detected by: bandit+builtin (bandit:B602, cg:py-cmdi-shell)</div>
+    <div class="meta">Sources: <span class="tag">CWE-78: OS Command Injection &lt;https://cwe.mitre.org/data/definitions/78.html&gt;</span><span class="tag">ORG-SEC-004 No shell execution with input &lt;internal://standards/ORG-SEC-004&gt;</span></div>
+  </div>
+  
+  <div class="finding major" id="CG-0008">
+    <h3>CG-0008: Resource leak: handle never closed</h3>
+    <div class="meta"><span class="sev major">major</span> &nbsp;bug &middot; confidence 0.65
+      &middot; <b>app/db/orders.py</b> lines 14&ndash;14 &middot; new
+      &middot; CWE-775</div>
+    <div class="label">Evidence</div><pre>    out = open(path, &#34;w&#34;)</pre>
+    <div class="label">Explanation</div><div>&#39;out&#39; is opened but never closed; use a with-block.</div>
+    <div class="label">Suggested fix</div><div>Open files with a context manager (with open(...) as f:) so they are always closed.</div>
+    <div class="label">Validation</div><div class="meta">Deterministic evidence confirmed; input reaches the sink from a function parameter.</div>
+    <div class="meta">Detected by: builtin (cg:py-leak)</div>
+    <div class="meta">Sources: <span class="tag">CWE-775: Missing Release of File Descriptor or Handle after Effective Lifetime &lt;https://cwe.mitre.org/data/definitions/775.html&gt;</span><span class="tag">Fix pattern: resource leak &lt;internal://patterns/resources&gt;</span></div>
+  </div>
+  
+  <div class="finding major" id="CG-0009">
+    <h3>CG-0009: Insecure deserialisation</h3>
+    <div class="meta"><span class="sev major">major</span> &nbsp;vulnerability &middot; confidence 0.85
+      &middot; <b>app/services/session.py</b> lines 8&ndash;8 &middot; new
+      &middot; CWE-502 &middot; OWASP A08:2021 Software and Data Integrity Failures</div>
+    <div class="label">Evidence</div><pre>    return pickle.loads(base64.b64decode(cookie_value))</pre>
+    <div class="label">Explanation</div><div>pickle.loads can execute arbitrary code while loading attacker-controlled bytes.</div>
+    <div class="label">Suggested fix</div><div>Do not deserialise untrusted data with pickle/marshal; use JSON with schema validation, or yaml.safe_load.</div>
+    <div class="label">Validation</div><div class="meta">Deterministic evidence confirmed by several tools; input reaches the sink from a function parameter.</div>
+    <div class="meta">Detected by: bandit+builtin (bandit:B301, cg:py-pickle)</div>
+    <div class="meta">Sources: <span class="tag">CWE-502: Deserialization of Untrusted Data &lt;https://cwe.mitre.org/data/definitions/502.html&gt;</span><span class="tag">ORG-SEC-005 Safe deserialisation &lt;internal://standards/ORG-SEC-005&gt;</span></div>
+  </div>
+  
+  <div class="finding major" id="CG-0010">
+    <h3>CG-0010: Weak hash algorithm</h3>
+    <div class="meta"><span class="sev major">major</span> &nbsp;vulnerability &middot; confidence 0.85
+      &middot; <b>app/services/session.py</b> lines 12&ndash;12 &middot; new
+      &middot; CWE-327 &middot; OWASP A02:2021 Cryptographic Failures</div>
+    <div class="label">Evidence</div><pre>    return hashlib.md5(password.encode()).hexdigest()</pre>
+    <div class="label">Explanation</div><div>MD5/SHA-1 are broken for security use (collisions, fast brute force).</div>
+    <div class="label">Suggested fix</div><div>Use a modern algorithm: hashlib.sha256 for integrity, and bcrypt/argon2/hashlib.scrypt for passwords.</div>
+    <div class="label">Validation</div><div class="meta">Deterministic evidence confirmed by several tools; input reaches the sink from a function parameter.</div>
+    <div class="meta">Detected by: bandit+builtin (bandit:B324, cg:py-weakhash)</div>
+    <div class="meta">Sources: <span class="tag">CWE-327: Use of a Broken or Risky Cryptographic Algorithm &lt;https://cwe.mitre.org/data/definitions/327.html&gt;</span><span class="tag">Fix pattern: weak password hashing &lt;internal://patterns/hashing&gt;</span></div>
+  </div>
+  
+  <div class="finding major" id="CG-0011">
+    <h3>CG-0011: Possible None dereference</h3>
+    <div class="meta"><span class="sev major">major</span> &nbsp;bug &middot; confidence 0.65
+      &middot; <b>app/utils/helpers.py</b> lines 6&ndash;6 &middot; new
+      &middot; CWE-476</div>
+    <div class="label">Evidence</div><pre>    return payload.get(&#34;email&#34;).strip().lower()</pre>
+    <div class="label">Explanation</div><div>get() can return None and the result is used without a check.</div>
+    <div class="label">Suggested fix</div><div>Check for None before dereferencing, or provide a default value.</div>
+    <div class="label">Validation</div><div class="meta">Deterministic evidence confirmed; input reaches the sink from a function parameter.</div>
+    <div class="meta">Detected by: builtin (cg:py-null)</div>
+    <div class="meta">Sources: <span class="tag">CWE-476: NULL Pointer Dereference &lt;https://cwe.mitre.org/data/definitions/476.html&gt;</span><span class="tag">Fix pattern: None dereference &lt;internal://patterns/none&gt;</span></div>
+  </div>
+  
+  <div class="finding major" id="CG-0012">
+    <h3>CG-0012: Possible None dereference</h3>
+    <div class="meta"><span class="sev major">major</span> &nbsp;bug &middot; confidence 0.55
+      &middot; <b>app/utils/helpers.py</b> lines 11&ndash;11 &middot; new
+      &middot; CWE-476</div>
+    <div class="label">Evidence</div><pre>    return int(match.group(1))</pre>
+    <div class="label">Explanation</div><div>&#39;match&#39; comes from search() which can return None, and it is used without a None check.</div>
+    <div class="label">Suggested fix</div><div>Check for None before dereferencing, or provide a default value.</div>
+    <div class="label">Validation</div><div class="meta">Deterministic evidence confirmed.</div>
+    <div class="meta">Detected by: builtin (cg:py-null)</div>
+    <div class="meta">Sources: <span class="tag">CWE-476: NULL Pointer Dereference &lt;https://cwe.mitre.org/data/definitions/476.html&gt;</span><span class="tag">Fix pattern: None dereference &lt;internal://patterns/none&gt;</span></div>
+  </div>
+  
+  <div class="finding major" id="CG-0013">
+    <h3>CG-0013: Off-by-one: loop runs past the end of the sequence</h3>
+    <div class="meta"><span class="sev major">major</span> &nbsp;bug &middot; confidence 0.65
+      &middot; <b>app/utils/helpers.py</b> lines 16&ndash;16 &middot; new
+      &middot; CWE-193</div>
+    <div class="label">Evidence</div><pre>    for i in range(len(prices) + 1):</pre>
+    <div class="label">Explanation</div><div>range(len(x) + 1) yields an index equal to len(x), which is out of bounds.</div>
+    <div class="label">Suggested fix</div><div>Fix the loop/index bounds: iterate range(len(x)) or over the items directly.</div>
+    <div class="label">Validation</div><div class="meta">Deterministic evidence confirmed; input reaches the sink from a function parameter.</div>
+    <div class="meta">Detected by: builtin (cg:py-off-by-one)</div>
+    <div class="meta">Sources: <span class="tag">CWE-193: Off-by-one Error &lt;https://cwe.mitre.org/data/definitions/193.html&gt;</span><span class="tag">Fix pattern: off-by-one loop &lt;internal://patterns/off-by-one&gt;</span></div>
+  </div>
+  
+  <div class="finding major" id="CG-0014">
+    <h3>CG-0014: Resource leak: handle never closed</h3>
+    <div class="meta"><span class="sev major">major</span> &nbsp;bug &middot; confidence 0.65
+      &middot; <b>app/utils/helpers.py</b> lines 22&ndash;22 &middot; new
+      &middot; CWE-775</div>
+    <div class="label">Evidence</div><pre>    handle = open(path)</pre>
+    <div class="label">Explanation</div><div>&#39;handle&#39; is opened but never closed; use a with-block.</div>
+    <div class="label">Suggested fix</div><div>Open files with a context manager (with open(...) as f:) so they are always closed.</div>
+    <div class="label">Validation</div><div class="meta">Deterministic evidence confirmed; input reaches the sink from a function parameter.</div>
+    <div class="meta">Detected by: builtin (cg:py-leak)</div>
+    <div class="meta">Sources: <span class="tag">CWE-775: Missing Release of File Descriptor or Handle after Effective Lifetime &lt;https://cwe.mitre.org/data/definitions/775.html&gt;</span><span class="tag">Fix pattern: resource leak &lt;internal://patterns/resources&gt;</span></div>
+  </div>
+  
+  <div class="finding major" id="CG-0015">
+    <h3>CG-0015: Vulnerable dependency PyYAML 5.3.1</h3>
+    <div class="meta"><span class="sev major">major</span> &nbsp;vulnerability &middot; confidence 0.55
+      &middot; <b>requirements.txt</b> lines 3&ndash;3 &middot; new
+      &middot; CWE-1395 &middot; OWASP A06:2021 Vulnerable and Outdated Components</div>
+    <div class="label">Evidence</div><pre>PyYAML==5.3.1</pre>
+    <div class="label">Explanation</div><div>PyYAML 5.3.1 is affected by CVE-2020-14343: Arbitrary code execution when processing untrusted YAML with full_load / FullLoader.</div>
+    <div class="label">Suggested fix</div><div>Upgrade PyYAML to 5.4 or later and pin the version.</div>
+    <div class="label">Validation</div><div class="meta">Deterministic evidence confirmed.</div>
+    <div class="meta">Detected by: dependency-snapshot (deps:CVE-2020-14343)</div>
+    <div class="meta">Sources: <span class="tag">CVE-2020-14343</span><span class="tag">CWE-1395: Dependency on Vulnerable Third-Party Component &lt;https://cwe.mitre.org/data/definitions/1395.html&gt;</span><span class="tag">Fix pattern: vulnerable dependency &lt;internal://patterns/dependencies&gt;</span></div>
+  </div>
+  
+  <div class="finding minor" id="CG-0016">
+    <h3>CG-0016: Exception swallowed</h3>
+    <div class="meta"><span class="sev minor">minor</span> &nbsp;code_smell &middot; confidence 0.75
+      &middot; <b>app/reporting/legacy.py</b> lines 134&ndash;135 &middot; new
+      &middot; CWE-390</div>
+    <div class="label">Evidence</div><pre>    except Exception:
+        pass</pre>
+    <div class="label">Explanation</div><div>The exception is caught and silently ignored, hiding failures.</div>
+    <div class="label">Suggested fix</div><div>Handle or log the exception, or let it propagate; do not silently pass.</div>
+    <div class="label">Validation</div><div class="meta">Deterministic evidence confirmed by several tools.</div>
+    <div class="meta">Detected by: bandit+builtin (bandit:B110, cg:py-swallow)</div>
+    <div class="meta">Sources: <span class="tag">CWE-390: Detection of Error Condition Without Action &lt;https://cwe.mitre.org/data/definitions/390.html&gt;</span><span class="tag">Error handling and resources &lt;https://docs.python.org/3/tutorial/errors.html&gt;</span></div>
+  </div>
+  
+  <div class="finding info" id="CG-0017">
+    <h3>CG-0017: Unused import</h3>
+    <div class="meta"><span class="sev info">info</span> &nbsp;code_smell &middot; confidence 0.75
+      &middot; <b>app/reporting/legacy.py</b> lines 2&ndash;2 &middot; new
+      &middot; CWE-1164</div>
+    <div class="label">Evidence</div><pre>import json</pre>
+    <div class="label">Explanation</div><div>&#39;json&#39; is imported but never used.</div>
+    <div class="label">Suggested fix</div><div>Remove the unused import.</div>
+    <div class="label">Validation</div><div class="meta">Deterministic evidence confirmed by several tools.</div>
+    <div class="meta">Detected by: builtin+ruff (cg:py-unused-import, ruff:F401)</div>
+    <div class="meta">Sources: <span class="tag">A06:2021 Vulnerable and Outdated Components &lt;https://owasp.org/Top10/A06_2021-Vulnerable_and_Outdated_Components/&gt;</span><span class="tag">CWE-1164: Irrelevant Code &lt;https://cwe.mitre.org/data/definitions/1164.html&gt;</span></div>
+  </div>
+  
+  <div class="finding info" id="CG-0018">
+    <h3>CG-0018: Long function</h3>
+    <div class="meta"><span class="sev info">info</span> &nbsp;code_smell &middot; confidence 0.85
+      &middot; <b>app/reporting/legacy.py</b> lines 7&ndash;7 &middot; new
+      </div>
+    <div class="label">Evidence</div><pre>def build_monthly_summary(orders):</pre>
+    <div class="label">Explanation</div><div>build_monthly_summary is 61 lines long (limit 60).</div>
+    <div class="label">Suggested fix</div><div>Review and correct the code.</div>
+    <div class="label">Validation</div><div class="meta">Deterministic evidence confirmed by several tools; input reaches the sink from a function parameter.</div>
+    <div class="meta">Detected by: builtin+ruff (cg:py-long-func, ruff:PLR0915)</div>
+    <div class="meta">Sources: <span class="tag">CWE-1041: Use of Redundant Code &lt;https://cwe.mitre.org/data/definitions/1041.html&gt;</span><span class="tag">ORG-STY-002 Function size and complexity &lt;internal://standards/ORG-STY-002&gt;</span></div>
+  </div>
+  
+  <div class="finding info" id="CG-0019">
+    <h3>CG-0019: Too many parameters</h3>
+    <div class="meta"><span class="sev info">info</span> &nbsp;code_smell &middot; confidence 0.85
+      &middot; <b>app/reporting/legacy.py</b> lines 70&ndash;70 &middot; new
+      &middot; CWE-1064</div>
+    <div class="label">Evidence</div><pre>def create_invoice(customer, items, tax, discount, currency, notes, due_days, region):</pre>
+    <div class="label">Explanation</div><div>create_invoice takes 8 parameters (limit 6).</div>
+    <div class="label">Suggested fix</div><div>Group related parameters into a dataclass or reduce the number of parameters.</div>
+    <div class="label">Validation</div><div class="meta">Deterministic evidence confirmed by several tools; input reaches the sink from a function parameter.</div>
+    <div class="meta">Detected by: builtin+ruff (cg:py-params, ruff:PLR0913)</div>
+    <div class="meta">Sources: <span class="tag">CWE-1064: Invokable Control Element with Signature Containing an Excessive Number of Parameters &lt;https://cwe.mitre.org/data/definitions/1064.html&gt;</span><span class="tag">CWE-193: Off-by-one Error &lt;https://cwe.mitre.org/data/definitions/193.html&gt;</span></div>
+  </div>
+  
+  <div class="finding info" id="CG-0020">
+    <h3>CG-0020: High cyclomatic complexity</h3>
+    <div class="meta"><span class="sev info">info</span> &nbsp;code_smell &middot; confidence 0.85
+      &middot; <b>app/reporting/legacy.py</b> lines 76&ndash;76 &middot; new
+      &middot; CWE-1121</div>
+    <div class="label">Evidence</div><pre>def classify_customer(c):</pre>
+    <div class="label">Explanation</div><div>classify_customer has cyclomatic complexity 12 (limit 10).</div>
+    <div class="label">Suggested fix</div><div>Split the function into smaller functions to reduce cyclomatic complexity.</div>
+    <div class="label">Validation</div><div class="meta">Deterministic evidence confirmed by several tools; input reaches the sink from a function parameter.</div>
+    <div class="meta">Detected by: builtin+ruff (cg:py-complexity, ruff:C901)</div>
+    <div class="meta">Sources: <span class="tag">CWE-1121: Excessive McCabe Cyclomatic Complexity &lt;https://cwe.mitre.org/data/definitions/1121.html&gt;</span><span class="tag">ORG-STY-002 Function size and complexity &lt;internal://standards/ORG-STY-002&gt;</span></div>
+  </div>
+  
+  <div class="finding info" id="CG-0021">
+    <h3>CG-0021: Excessively deep nesting</h3>
+    <div class="meta"><span class="sev info">info</span> &nbsp;code_smell &middot; confidence 0.65
+      &middot; <b>app/reporting/legacy.py</b> lines 108&ndash;108 &middot; new
+      &middot; CWE-1124</div>
+    <div class="label">Evidence</div><pre>                    if season in product[&#34;seasons&#34;]:</pre>
+    <div class="label">Explanation</div><div>Block nested 5 levels deep (limit 4).</div>
+    <div class="label">Suggested fix</div><div>Reduce nesting with guard clauses and early returns.</div>
+    <div class="label">Validation</div><div class="meta">Deterministic evidence confirmed; input reaches the sink from a function parameter.</div>
+    <div class="meta">Detected by: builtin (cg:py-nesting)</div>
+    <div class="meta">Sources: <span class="tag">CWE-1124: Excessively Deep Nesting &lt;https://cwe.mitre.org/data/definitions/1124.html&gt;</span><span class="tag">ORG-STY-002 Function size and complexity &lt;internal://standards/ORG-STY-002&gt;</span></div>
+  </div>
+  
+  <div class="finding info" id="CG-0022">
+    <h3>CG-0022: Unreachable (dead) code</h3>
+    <div class="meta"><span class="sev info">info</span> &nbsp;code_smell &middot; confidence 0.55
+      &middot; <b>app/reporting/legacy.py</b> lines 116&ndash;116 &middot; new
+      &middot; CWE-561</div>
+    <div class="label">Evidence</div><pre>    print(&#34;computed total&#34;)</pre>
+    <div class="label">Explanation</div><div>Statements after return/raise/continue/break never execute.</div>
+    <div class="label">Suggested fix</div><div>Remove unreachable code after return/raise.</div>
+    <div class="label">Validation</div><div class="meta">Deterministic evidence confirmed.</div>
+    <div class="meta">Detected by: builtin (cg:py-dead-code)</div>
+    <div class="meta">Sources: <span class="tag">CWE-489: Active Debug Code &lt;https://cwe.mitre.org/data/definitions/489.html&gt;</span><span class="tag">CWE-561: Dead Code &lt;https://cwe.mitre.org/data/definitions/561.html&gt;</span></div>
+  </div>
+  
+  <div class="finding info" id="CG-0023">
+    <h3>CG-0023: Duplicated code</h3>
+    <div class="meta"><span class="sev info">info</span> &nbsp;code_smell &middot; confidence 0.65
+      &middot; <b>app/reporting/legacy.py</b> lines 125&ndash;125 &middot; new
+      &middot; CWE-1041</div>
+    <div class="label">Evidence</div><pre>def format_amount(amount):</pre>
+    <div class="label">Explanation</div><div>format_amount duplicates format_currency (line 119).</div>
+    <div class="label">Suggested fix</div><div>Extract the duplicated logic into a single shared function.</div>
+    <div class="label">Validation</div><div class="meta">Deterministic evidence confirmed; input reaches the sink from a function parameter.</div>
+    <div class="meta">Detected by: builtin (cg:py-dup)</div>
+    <div class="meta">Sources: <span class="tag">CWE-1041: Use of Redundant Code &lt;https://cwe.mitre.org/data/definitions/1041.html&gt;</span><span class="tag">ORG-STY-002 Function size and complexity &lt;internal://standards/ORG-STY-002&gt;</span></div>
+  </div>
+  
+  <div class="finding info" id="CG-0024">
+    <h3>CG-0024: Mutable global state</h3>
+    <div class="meta"><span class="sev info">info</span> &nbsp;code_smell &middot; confidence 0.55
+      &middot; <b>app/reporting/legacy.py</b> lines 139&ndash;139 &middot; new
+      &middot; CWE-1108</div>
+    <div class="label">Evidence</div><pre>    global _cache</pre>
+    <div class="label">Explanation</div><div>Function rebinds module-level global(s) _cache.</div>
+    <div class="label">Suggested fix</div><div>Pass state explicitly instead of mutating module-level globals.</div>
+    <div class="label">Validation</div><div class="meta">Deterministic evidence confirmed.</div>
+    <div class="meta">Detected by: builtin (cg:py-global)</div>
+    <div class="meta">Sources: <span class="tag">CWE-1108: Excessive Reliance on Global Variables &lt;https://cwe.mitre.org/data/definitions/1108.html&gt;</span></div>
+  </div>
+  
+  <div class="finding info" id="CG-0025">
+    <h3>CG-0025: Poor naming: function name not snake_case</h3>
+    <div class="meta"><span class="sev info">info</span> &nbsp;code_smell &middot; confidence 0.85
+      &middot; <b>app/reporting/legacy.py</b> lines 143&ndash;143 &middot; new
+      </div>
+    <div class="label">Evidence</div><pre>def calcTotal(items):</pre>
+    <div class="label">Explanation</div><div>&#39;calcTotal&#39; does not follow PEP 8 naming.</div>
+    <div class="label">Suggested fix</div><div>Review and correct the code.</div>
+    <div class="label">Validation</div><div class="meta">Deterministic evidence confirmed by several tools; input reaches the sink from a function parameter.</div>
+    <div class="meta">Detected by: builtin+ruff (cg:py-naming, ruff:N802)</div>
+    <div class="meta">Sources: <span class="tag">Fix pattern: SQL injection in Python &lt;internal://patterns/sqli&gt;</span><span class="tag">ORG-STY-001 Naming &lt;internal://standards/ORG-STY-001&gt;</span></div>
+  </div>
+  
+</section>
+
+<section id="suppressed">
+  <h2>5. Suppressed findings</h2>
+  <p class="meta">None.</p>
+</section>
+
+<section id="deps">
+  <h2>6. Dependency and secret scan</h2>
+  <table><tr><th>Id</th><th>Vulnerable package</th><th>Advisories</th><th>Fix</th></tr>
+  <tr><td>CG-0015</td><td>Vulnerable dependency PyYAML 5.3.1</td><td>CVE-2020-14343</td><td>Upgrade PyYAML to 5.4 or later and pin the version.</td></tr></table>
+  <table style="margin-top:10px"><tr><th>Id</th><th>Secret location</th><th>Masked value</th></tr>
+  <tr><td>CG-0001</td><td>app/config.py:5</td><td><code>AWS_ACCESS_KEY_ID = &#34;AKIA****&#34;</code></td></tr><tr><td>CG-0002</td><td>app/config.py:6</td><td><code>DB_PASSWORD = &#34;Sup3****&#34;</code></td></tr></table>
+</section>
+
+<section id="quality">
+  <h2>7. Code quality</h2>
+  <p>10 code smell(s).</p>
+  <table><tr><th>Kind</th><th class="num">Count</th></tr><tr><td>Exception swallowed</td><td class="num">1</td></tr><tr><td>Unused import</td><td class="num">1</td></tr><tr><td>Long function</td><td class="num">1</td></tr><tr><td>Too many parameters</td><td class="num">1</td></tr><tr><td>High cyclomatic complexity</td><td class="num">1</td></tr><tr><td>Excessively deep nesting</td><td class="num">1</td></tr><tr><td>Unreachable (dead) code</td><td class="num">1</td></tr><tr><td>Duplicated code</td><td class="num">1</td></tr><tr><td>Mutable global state</td><td class="num">1</td></tr><tr><td>Poor naming: function name not snake_case</td><td class="num">1</td></tr></table>
+</section>
+
+<section id="recommendations">
+  <h2>8. Recommendations</h2>
+  <p><b>Fix first (critical):</b> CG-0001, CG-0002, CG-0003, CG-0004, CG-0005, CG-0006, CG-0007</p>
+  <p><b>Fix next (major):</b> CG-0008, CG-0009, CG-0010, CG-0011, CG-0012, CG-0013, CG-0014, CG-0015</p>
+  <p><b>Backlog (minor / info):</b> CG-0016, CG-0017, CG-0018, CG-0019, CG-0020, CG-0021, CG-0022, CG-0023, CG-0024, CG-0025</p>
+</section>
+
+<section id="validation">
+  <h2>9. Validation record</h2>
+  
+  <p>Result: <b class="ok">approved</b> &middot; engine: python-checks &middot; attempts: 1</p>
+  <table><tr><th>Check</th><th>Result</th><th>Detail</th></tr>
+  <tr><td>required_fields</td><td class="ok">pass</td><td>ok</td></tr><tr><td>paths_exist</td><td class="ok">pass</td><td>ok</td></tr><tr><td>line_ranges</td><td class="ok">pass</td><td>ok</td></tr><tr><td>evidence_matches</td><td class="ok">pass</td><td>ok</td></tr><tr><td>summary_counts</td><td class="ok">pass</td><td>ok</td></tr><tr><td>no_duplicates</td><td class="ok">pass</td><td>ok</td></tr><tr><td>reference_format</td><td class="ok">pass</td><td>ok</td></tr><tr><td>no_hallucinated_cves</td><td class="ok">pass</td><td>ok</td></tr><tr><td>secrets_masked</td><td class="ok">pass</td><td>ok</td></tr></table>
+  
+  
+</section>
+
+<section id="appendix">
+  <h2>Appendix</h2>
+  <p class="meta">Findings rejected by Code Validation: 4. Raw JSON export is stored next to this report (report.json).</p>
+  <ul><li>Static analysis plus LLM review; no dynamic testing (DAST).</li><li>Python is the primary language; JavaScript support is partial.</li><li>Findings are advisory; branch protection and human review remain required.</li></ul>
+</section>
+</main>
+<footer>Generated by CodeGuardian AI &middot; 2026-12-14T05:13:27+00:00</footer>
+</body>
+</html>
